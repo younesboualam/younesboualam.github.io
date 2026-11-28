@@ -137,17 +137,17 @@ def article(a):
   <main id="main">
     <article>
       <header class="bg-[var(--brand)] text-white">
-        <div class="mx-auto max-w-4xl px-4 pt-32 pb-16 sm:px-6">
+        <div class="mx-auto max-w-6xl px-4 pt-32 pb-16 sm:px-6"><div class="sm:px-5">
           <nav class="text-xs text-white/70" aria-label="Breadcrumb"><a href="../../" class="underline underline-offset-4 hover:text-white">Home</a> / <a href="../" class="underline underline-offset-4 hover:text-white">Blog</a> / {a['crumb']}</nav>
           <p class="mt-6 inline-flex rounded-full px-3 py-1 text-xs font-semibold" style="background:{a['tag_bg']};color:{a['tag_fg']}">{a['tag']}</p>
-          <h1 class="f-display mt-4 text-[clamp(2.25rem,5.5vw,4.25rem)] leading-[1.02] font-extrabold tracking-[-.03em] text-balance">{a['h1']}</h1>
+          <h1 class="f-display mt-4 max-w-4xl text-[clamp(2.25rem,5.5vw,4.25rem)] leading-[1.02] font-extrabold tracking-[-.03em] text-balance">{a['h1']}</h1>
           <p class="mt-6 max-w-2xl text-lg leading-relaxed text-white/85">{a['dek']}</p>
           <p class="mt-8 text-sm text-white/70">By <a href="../../" class="text-white underline underline-offset-4">Youness Boualam</a> · <time datetime="{DATE}">{DATE_H}</time> · {mins} min read</p>
-        </div>
+        </div></div>
       </header>
 
-      <div class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,68ch)_260px] lg:justify-center">
-        <div class="prose min-w-0">
+      <div class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-16">
+        <div class="prose min-w-0 max-w-[68ch] sm:ps-5">
 {toc(toc_items(a['body']), mobile=True)}
 {a['body']}
 
@@ -161,7 +161,7 @@ def article(a):
     </article>
 
     <section class="bg-[var(--paper)]">
-      <div class="mx-auto max-w-4xl px-4 pb-20 sm:px-6">
+      <div class="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
         <div class="flex flex-col gap-6 rounded-3xl p-8 text-white sm:flex-row sm:items-center sm:justify-between sm:p-10" style="background:{a['cta_bg']}">
           <div>
             <p class="text-xs font-semibold tracking-[.2em] text-white/70 uppercase">The project</p>
