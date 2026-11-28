@@ -66,6 +66,7 @@ function field(canvas, { count, colorA, colorB, alpha, from, to, progress }) {
   });
   const points = new THREE.Points(geo, mat);
   scene.add(points);
+  requestAnimationFrame(() => canvas.classList.add('on'));
 
   const resize = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight;

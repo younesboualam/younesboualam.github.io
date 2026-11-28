@@ -118,6 +118,8 @@
     }
     .dot { display: block; width: 6px; height: 6px; border-radius: 99px; background: currentColor; opacity: .3; transition: all .3s; }
     [aria-current="true"] .dot { height: 22px; opacity: 1; }
+    [data-particles] { opacity: 0; transition: opacity 1.2s ease; }
+    [data-particles].on { opacity: 1; }
     .shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
   </style>
 </head>
@@ -297,16 +299,19 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script src="assets/js/deck.js" defer></script>
   <script>
-    // Particles are decoration: load three.js only after the page has finished loading.
-    addEventListener('load', () => {
+    // Particles are decoration: load three.js on the visitor's first interaction,
+    // so it never slows down the first paint.
+    (() => {
+      const events = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown'];
       const go = () => {
+        events.forEach(e => removeEventListener(e, go));
         const t = document.createElement('script');
         t.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js';
         t.onload = () => { const p = document.createElement('script'); p.src = 'assets/js/particles.js'; document.body.appendChild(p); };
         document.body.appendChild(t);
       };
-      'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 2000 }) : setTimeout(go, 600);
-    });
+      events.forEach(e => addEventListener(e, go, { once: true, passive: true }));
+    })();
   </script>
 </body>
 </html>
