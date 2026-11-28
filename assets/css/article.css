@@ -20,3 +20,9 @@
 .prose figcaption { margin-top: .6em; font-size: .9rem; color: var(--grey); }
 .prose .note { border-inline-start: 3px solid var(--brand); padding: .2em 0 .2em 1em; color: #333; }
 .table-wrap { overflow-x: auto; }
+.prose h2, .prose h3 { scroll-margin-top: 7rem; }
+html:has(.prose) { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html:has(.prose) { scroll-behavior: auto; } }
+.prose details ul { list-style: none; padding-inline-start: 0; }
+.prose details li + li { margin-top: 0; }
+.prose details a { text-decoration: none; }

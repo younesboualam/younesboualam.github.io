@@ -136,6 +136,20 @@
       const set = () => { const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`; };
       addEventListener('scroll', set, { passive: true }); set();
     })();
+    // "On this page": highlight the section being read.
+    (() => {
+      const links = [...document.querySelectorAll('[data-toc-link]')];
+      if (!links.length) return;
+      const ids = [...new Set(links.map(l => l.getAttribute('href').slice(1)))];
+      const heads = ids.map(id => document.getElementById(id)).filter(Boolean);
+      const update = () => {
+        let cur = heads[0]?.id;
+        for (const h of heads) if (h.getBoundingClientRect().top < innerHeight * 0.3) cur = h.id;
+        links.forEach(l => l.setAttribute('aria-current', l.getAttribute('href') === '#' + cur ? 'true' : 'false'));
+      };
+      addEventListener('scroll', update, { passive: true }); update();
+      links.forEach(l => l.addEventListener('click', () => l.closest('details')?.removeAttribute('open')));
+    })();
     document.querySelectorAll('header details a').forEach(a => a.addEventListener('click', () => a.closest('details').removeAttribute('open')));
   </script>
 </body>

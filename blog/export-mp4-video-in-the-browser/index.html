@@ -139,7 +139,19 @@
         </div>
       </header>
 
-      <div class="prose mx-auto max-w-[68ch] px-4 py-16 sm:px-6">
+      <div class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,68ch)_260px] lg:justify-center">
+        <div class="prose min-w-0">
+        <details class="mb-10 rounded-3xl border border-black/10 p-5 lg:hidden">
+          <summary class="cursor-pointer list-none text-xs font-semibold tracking-[.2em] text-[var(--brand)] uppercase [&::-webkit-details-marker]:hidden">On this page <span aria-hidden="true">+</span></summary>
+          <ul class="mt-4 -ms-px border-s border-black/10">
+            <li><a href="#why" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Why the browser does the work</a></li>
+            <li><a href="#frame-by-frame" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Recording frame by frame, not in real time</a></li>
+            <li><a href="#pixels" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Turning the page into pixels</a></li>
+            <li><a href="#encoding" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Encoding the MP4 with Mediabunny</a></li>
+            <li><a href="#takeaways" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>What I would tell someone building this</a></li>
+            <li><a href="#sources" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Sources</a></li>
+          </ul>
+        </details>
         <p>When someone makes a surprise on <a href="https://letmesay.online/" target="_blank" rel="noopener">Let me say</a>, they can download it as an MP4. That video is recorded and encoded in their own browser. My server receives the finished file and stores it. It never renders a single frame.</p>
         <p>This post explains why I did it that way and how the recorder works, with the real settings from the code.</p>
 
@@ -207,6 +219,20 @@ gsap.updateRoot(origin + frameTimeInSeconds);</code></pre>
           <li><a href="https://github.com/bubkoo/html-to-image" target="_blank" rel="noopener">html-to-image on GitHub</a></li>
           <li><a href="https://github.com/TrevorSundberg/h264-mp4-encoder" target="_blank" rel="noopener">h264-mp4-encoder on GitHub</a></li>
         </ul>
+        </div>
+      <aside class="hidden lg:block" aria-label="On this page">
+        <nav class="sticky top-28 rounded-3xl border border-black/10 p-6">
+          <p class="text-xs font-semibold tracking-[.2em] text-[var(--brand)] uppercase">On this page</p>
+          <ul class="mt-4 -ms-px border-s border-black/10">
+            <li><a href="#why" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Why the browser does the work</a></li>
+            <li><a href="#frame-by-frame" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Recording frame by frame, not in real time</a></li>
+            <li><a href="#pixels" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Turning the page into pixels</a></li>
+            <li><a href="#encoding" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Encoding the MP4 with Mediabunny</a></li>
+            <li><a href="#takeaways" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>What I would tell someone building this</a></li>
+            <li><a href="#sources" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Sources</a></li>
+          </ul>
+        </nav>
+      </aside>
       </div>
     </article>
 
@@ -238,6 +264,20 @@ gsap.updateRoot(origin + frameTimeInSeconds);</code></pre>
       const bar = document.querySelector('[data-progress]');
       const set = () => { const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`; };
       addEventListener('scroll', set, { passive: true }); set();
+    })();
+    // "On this page": highlight the section being read.
+    (() => {
+      const links = [...document.querySelectorAll('[data-toc-link]')];
+      if (!links.length) return;
+      const ids = [...new Set(links.map(l => l.getAttribute('href').slice(1)))];
+      const heads = ids.map(id => document.getElementById(id)).filter(Boolean);
+      const update = () => {
+        let cur = heads[0]?.id;
+        for (const h of heads) if (h.getBoundingClientRect().top < innerHeight * 0.3) cur = h.id;
+        links.forEach(l => l.setAttribute('aria-current', l.getAttribute('href') === '#' + cur ? 'true' : 'false'));
+      };
+      addEventListener('scroll', update, { passive: true }); update();
+      links.forEach(l => l.addEventListener('click', () => l.closest('details')?.removeAttribute('open')));
     })();
     document.querySelectorAll('header details a').forEach(a => a.addEventListener('click', () => a.closest('details').removeAttribute('open')));
   </script>
