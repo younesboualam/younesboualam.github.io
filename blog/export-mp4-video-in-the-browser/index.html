@@ -139,10 +139,10 @@
         </div></div>
       </header>
 
-      <div class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-16">
-        <div class="prose min-w-0 max-w-[68ch] sm:ps-5">
-        <details class="mb-10 rounded-3xl border border-black/10 p-5 lg:hidden">
-          <summary class="cursor-pointer list-none text-xs font-semibold tracking-[.2em] text-[var(--brand)] uppercase [&::-webkit-details-marker]:hidden">On this page <span aria-hidden="true">+</span></summary>
+      <div class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16">
+        <div class="prose min-w-0 max-w-[68ch] sm:ps-5 lg:ps-0">
+        <details class="mb-10 border-y border-black/10 py-4 lg:hidden">
+          <summary class="f-display flex cursor-pointer list-none items-center justify-between text-lg font-bold [&::-webkit-details-marker]:hidden">On this page <span class="text-[var(--brand)]" aria-hidden="true">+</span></summary>
           <ul class="mt-4 -ms-px border-s border-black/10">
             <li><a href="#why" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Why the browser does the work</a></li>
             <li><a href="#frame-by-frame" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Recording frame by frame, not in real time</a></li>
@@ -220,9 +220,9 @@ gsap.updateRoot(origin + frameTimeInSeconds);</code></pre>
           <li><a href="https://github.com/TrevorSundberg/h264-mp4-encoder" target="_blank" rel="noopener">h264-mp4-encoder on GitHub</a></li>
         </ul>
         </div>
-      <aside class="hidden lg:block" aria-label="On this page">
-        <nav class="sticky top-28 rounded-3xl border border-black/10 p-6">
-          <p class="text-xs font-semibold tracking-[.2em] text-[var(--brand)] uppercase">On this page</p>
+      <aside class="hidden lg:order-first lg:block" aria-label="On this page">
+        <nav class="sticky top-28 sm:ps-5">
+          <p class="f-display text-lg font-bold">On this page</p>
           <ul class="mt-4 -ms-px border-s border-black/10">
             <li><a href="#why" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Why the browser does the work</a></li>
             <li><a href="#frame-by-frame" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Recording frame by frame, not in real time</a></li>
