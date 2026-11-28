@@ -75,11 +75,12 @@
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
   gsap.to('[data-progress]', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
-  if (!reduced.matches) gsap.from('[data-intro]', { y: 36, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.09, delay: 0.1 });
 
   const mm = gsap.matchMedia();
 
   mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+    // Intro only on desktop: on phones the headline shows at once (faster first paint).
+    gsap.from('[data-intro]', { y: 36, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.09, delay: 0.1 });
     if (typeof window.Lenis !== 'undefined') {
       lenis = new Lenis({ lerp: 0.1 });
       lenis.on('scroll', ScrollTrigger.update);
@@ -140,5 +141,9 @@
 // Background video: pause for reduced motion.
 (() => {
   const v = document.querySelector('[data-bg-video]');
-  if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+  if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Start downloading and playing only when the slide gets close.
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+  }, { rootMargin: '50% 0px' }).observe(v);
 })();

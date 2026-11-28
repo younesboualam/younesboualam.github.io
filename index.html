@@ -32,7 +32,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap"></noscript>
   <link rel="stylesheet" href="assets/css/style.css">
 
   <script type="application/ld+json">
@@ -160,7 +162,7 @@
     <!-- 2 Manifesto -->
     <section id="s2" class="tall bg-[var(--brand)] text-white" data-slide="Approach">
       <div class="stage relative flex min-h-[100svh] items-center overflow-hidden">
-        <video class="absolute inset-0 h-full w-full object-cover grayscale" autoplay muted loop playsinline preload="metadata" poster="assets/video/background-poster.jpg" aria-hidden="true" data-bg-video>
+        <video class="absolute inset-0 h-full w-full object-cover grayscale" muted loop playsinline preload="none" poster="assets/video/background-poster.jpg" aria-hidden="true" data-bg-video>
           <source src="assets/video/background.mp4" type="video/mp4">
         </video>
         <div class="absolute inset-0 bg-[var(--brand)]/85" aria-hidden="true"></div>
@@ -174,7 +176,7 @@
     <section id="s3" class="slide flex items-center bg-[var(--lms)] text-white" data-stack data-slide="Let me say">
       <div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-24 sm:px-6 lg:grid-cols-[1.15fr_1fr]">
         <a href="https://letmesay.online/" class="order-2 block aspect-[6/5] overflow-hidden rounded-2xl border border-white/25 shadow-2xl shadow-black/25 lg:order-1" aria-label="Visit Let me say" data-shot target="_blank" rel="noopener">
-          <img src="assets/img/letmesay-tall.webp" width="1000" height="834" alt="Let me say homepage: Don't just send a message. Send a moment." class="h-full w-full object-cover object-top" data-zoom>
+          <img src="assets/img/letmesay-tall.webp" width="1000" height="834" alt="Let me say homepage: Don't just send a message. Send a moment." loading="lazy" decoding="async" class="h-full w-full object-cover object-top" data-zoom>
         </a>
         <div class="order-1 lg:order-2">
           <p class="text-xs font-semibold tracking-[.2em] text-white/75 uppercase" data-build>Project 01 · Web app · Free</p>
@@ -294,7 +296,17 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script src="assets/js/deck.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js" defer></script>
-  <script src="assets/js/particles.js" defer></script>
+  <script>
+    // Particles are decoration: load three.js only after the page has finished loading.
+    addEventListener('load', () => {
+      const go = () => {
+        const t = document.createElement('script');
+        t.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js';
+        t.onload = () => { const p = document.createElement('script'); p.src = 'assets/js/particles.js'; document.body.appendChild(p); };
+        document.body.appendChild(t);
+      };
+      'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 2000 }) : setTimeout(go, 600);
+    });
+  </script>
 </body>
 </html>
