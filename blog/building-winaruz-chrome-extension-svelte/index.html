@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How I built Winaruz, a Chrome extension with 30+ tools, in Svelte | Youness Boualam</title>
+  <meta name="description" content="Winaruz is a Manifest V3 Chrome extension with more than 30 tools, written in Svelte 5 with a small Laravel-style framework inside. Here is how it is organized.">
+  <meta name="author" content="Youness Boualam">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://younesboualam.github.io/blog/building-winaruz-chrome-extension-svelte/">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Youness Boualam">
+  <meta property="og:title" content="How I built Winaruz, a Chrome extension with 30+ tools, in Svelte | Youness Boualam">
+  <meta property="og:description" content="Winaruz is a Manifest V3 Chrome extension with more than 30 tools, written in Svelte 5 with a small Laravel-style framework inside. Here is how it is organized.">
+  <meta property="og:url" content="https://younesboualam.github.io/blog/building-winaruz-chrome-extension-svelte/">
+  <meta property="og:image" content="https://younesboualam.github.io/assets/img/og-winaruz.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How I built Winaruz, a Chrome extension with 30+ tools, in Svelte | Youness Boualam">
+  <meta name="twitter:description" content="Winaruz is a Manifest V3 Chrome extension with more than 30 tools, written in Svelte 5 with a small Laravel-style framework inside. Here is how it is organized.">
+  <meta name="twitter:image" content="https://younesboualam.github.io/assets/img/og-winaruz.jpg">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap"></noscript>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/deck.css">
+  <link rel="stylesheet" href="../../assets/css/article.css">
+  <style>
+    :root { --ink: #000000; --paper: #ffffff; --brand: #371777; --grey: #6a737b; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://younesboualam.github.io/blog/building-winaruz-chrome-extension-svelte/#post",
+      "headline": "How I built Winaruz, a Chrome extension with 30+ tools, in Svelte",
+      "description": "Winaruz is a Manifest V3 Chrome extension with more than 30 tools, written in Svelte 5 with a small Laravel-style framework inside. Here is how it is organized.",
+      "url": "https://younesboualam.github.io/blog/building-winaruz-chrome-extension-svelte/",
+      "mainEntityOfPage": "https://younesboualam.github.io/blog/building-winaruz-chrome-extension-svelte/",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "inLanguage": "en",
+      "image": "https://younesboualam.github.io/assets/img/og-winaruz.jpg",
+      "wordCount": 696,
+      "author": {
+        "@type": "Person",
+        "@id": "https://younesboualam.github.io/#person",
+        "name": "Youness Boualam",
+        "url": "https://younesboualam.github.io/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://younesboualam.github.io/#person",
+        "name": "Youness Boualam"
+      },
+      "about": {
+        "@id": "https://winaruz.online/#app"
+      },
+      "isPartOf": {
+        "@id": "https://younesboualam.github.io/blog/#blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://younesboualam.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://younesboualam.github.io/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How I built Winaruz, a Chrome extension with 30+ tools, in Svelte",
+          "item": "https://younesboualam.github.io/blog/building-winaruz-chrome-extension-svelte/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="font-sans antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-md focus:bg-black focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+  <div class="fixed inset-x-0 top-0 z-50 h-[3px] origin-left scale-x-0 bg-[var(--brand)]" data-progress aria-hidden="true"></div>
+  <header class="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6">
+    <div class="relative mx-auto flex max-w-6xl items-center justify-between rounded-full border border-black/10 bg-white py-2 pr-2 pl-5 shadow-sm">
+      <a href="../../" class="f-display text-lg font-bold tracking-tight">Youness Boualam</a>
+      <nav aria-label="Main" class="hidden md:block">
+        <ul class="flex items-center gap-1">
+        <li><a href="../../" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black">Home</a></li>
+        <li><a href="../../#projects" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black">Projects</a></li>
+        <li><a href="../../blog/" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black" aria-current="page">Blog</a></li>
+        <li><a href="../../#contact" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="../../#contact" class="rounded-full bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white transition hover:brightness-125">Let's talk</a>
+        <details class="group md:hidden">
+          <summary class="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-full border border-black/15 [&::-webkit-details-marker]:hidden" aria-label="Menu">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 4.5h12M2 8h12M2 11.5h12" class="group-open:hidden"/><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" class="hidden group-open:block"/></svg>
+          </summary>
+          <nav aria-label="Main" class="absolute inset-x-0 top-[calc(100%+8px)] rounded-2xl border border-black/10 bg-white p-2 shadow-lg">
+            <ul>
+            <li><a href="../../" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5">Home</a></li>
+            <li><a href="../../#projects" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5">Projects</a></li>
+            <li><a href="../../blog/" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5" aria-current="page">Blog</a></li>
+            <li><a href="../../#contact" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5">Contact</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="bg-[var(--brand)] text-white">
+        <div class="mx-auto max-w-4xl px-4 pt-32 pb-16 sm:px-6">
+          <nav class="text-xs text-white/70" aria-label="Breadcrumb"><a href="../../" class="underline underline-offset-4 hover:text-white">Home</a> / <a href="../" class="underline underline-offset-4 hover:text-white">Blog</a> / Building Winaruz</nav>
+          <p class="mt-6 inline-flex rounded-full px-3 py-1 text-xs font-semibold" style="background:#f0a04b;color:#1b4a3c">Winaruz · Chrome extension</p>
+          <h1 class="f-display mt-4 text-[clamp(2.25rem,5.5vw,4.25rem)] leading-[1.02] font-extrabold tracking-[-.03em] text-balance">How I built Winaruz, a Chrome extension with 30+ tools, in Svelte</h1>
+          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-white/85">Winaruz puts more than 30 tools in one window. To keep that many tools in one codebase, I built a small framework inside the extension that works like Laravel.</p>
+          <p class="mt-8 text-sm text-white/70">By <a href="../../" class="text-white underline underline-offset-4">Youness Boualam</a> · <time datetime="2026-11-28">28 November 2026</time> · 3 min read</p>
+        </div>
+      </header>
+
+      <div class="prose mx-auto max-w-[68ch] px-4 py-16 sm:px-6">
+        <p><a href="https://winaruz.online/" target="_blank" rel="noopener">Winaruz</a> is a Chrome extension that opens one window with more than 30 tools inside, like tasks, notes, a Pomodoro timer and a password manager. The source has 39 module folders today. This post is about how I keep that many tools in one codebase without it falling apart.</p>
+
+        <h2 id="stack">The stack</h2>
+        <p>The extension is written in <a href="https://svelte.dev/docs/svelte/overview" target="_blank" rel="noopener">Svelte 5</a> with Tailwind CSS and shadcn-svelte, bundled with Rollup, and runs on <a href="https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3" target="_blank" rel="noopener">Manifest V3</a>. Data is stored in Chrome's own storage through small model classes. The website at winaruz.online is a separate Laravel app.</p>
+
+        <h2 id="laravel-style">A Laravel-style framework inside an extension</h2>
+        <p>My web apps, like Let me say, run on Laravel, and I wanted the extension to feel the same to work on. So Winaruz has a small framework in <code>src/vendor/framework/</code> that copies Laravel's ideas.</p>
+        <ul>
+          <li>Routes are declared in a <code>routes/web.js</code> file per tool, with names, groups and middleware.</li>
+          <li>Each page has an invokable controller, one action per class, like <code>ListTodos</code> or <code>StoreTodo</code>.</li>
+          <li>Each tool has a service provider with <code>install()</code> and <code>uninstall()</code> hooks.</li>
+          <li>Middleware guards routes, for example a route that needs an optional permission.</li>
+        </ul>
+        <p>Under the hood it is still a client-side Svelte app. The verbs like <code>Router.post</code> are only labels, and the router underneath runs in the browser. But when I open any tool, I know where everything is.</p>
+
+        <h2 id="mini-apps">Every tool is a small app of its own</h2>
+        <p>The rule that helped most is that a tool never uses another tool's code. Each folder in <code>src/modules/</code> has its own routes, controllers, models, views, translations and provider. If two tools need the same thing, it moves to the shared core instead.</p>
+        <p>This is what makes the Tool Market possible. People install only the tools they want, and removing one cannot break another. It also means I can add a new tool without reading the rest of the code first.</p>
+
+        <h2 id="entry-points">Four entry points</h2>
+        <p>A Manifest V3 extension runs code in several places, and each one has its own bootstrap file that finds the tools' files.</p>
+        <ul>
+          <li><strong>The window</strong> loads every tool's routes and renders the Svelte app. It can also open in the browser's side panel.</li>
+          <li><strong>The service worker</strong> runs the background jobs, alarms and message routes.</li>
+          <li><strong>The content script</strong> runs in web pages for tools that need to touch the page, like the screenshot or form filler tools.</li>
+          <li><strong>The offscreen document</strong> plays sounds and clears the clipboard, because a service worker cannot do either. Chrome provides the <a href="https://developer.chrome.com/docs/extensions/reference/api/offscreen" target="_blank" rel="noopener">offscreen API</a> for exactly this kind of work.</li>
+        </ul>
+
+        <h2 id="permissions">Asking for permissions only when needed</h2>
+        <p>An extension with 30 tools could ask for a scary list of permissions on install. Winaruz asks only for the basics, like storage, alarms, notifications, the side panel and the context menu. Seventeen other permissions are optional, like tabs, bookmarks or downloads.</p>
+        <p>A tool that needs one of them asks when you first open it, through the <a href="https://developer.chrome.com/docs/extensions/reference/api/permissions" target="_blank" rel="noopener">chrome.permissions API</a>. All those requests go through one class, <code>PermissionGate</code>, which opens a page that explains what the permission is for.</p>
+
+        <h2 id="no-remote-code">No remote code, and one class per browser API</h2>
+        <p>Manifest V3 does not allow <a href="https://developer.chrome.com/docs/extensions/develop/migrate/remote-hosted-code" target="_blank" rel="noopener">remotely hosted code</a>, and I went further. The window loads no remote fonts or styles either. Fonts and icons ship inside the extension, and every outside service a tool contacts is listed on the privacy page.</p>
+        <p>Every browser API is wrapped in its own class in <code>src/vendor/chrome/</code>, like <code>Tab</code>, <code>Storage</code> or <code>Download</code>. The tools never call <code>chrome.*</code> directly. If I make a Firefox build one day, only those classes have to change.</p>
+
+        <h2 id="languages">Three languages, including Arabic</h2>
+        <p>Winaruz works in English, French and Arabic. Every text goes through a <code>__()</code> function, like in Laravel, and each tool keeps its own translation files. For Arabic the window switches to right to left, so the layout only uses logical Tailwind classes like <code>ms-</code> and <code>pe-</code> instead of left and right.</p>
+
+        <h2 id="takeaways">What I would do again</h2>
+        <ul>
+          <li>Pick one structure and apply it to every tool, even small ones.</li>
+          <li>Never let a tool import another tool.</li>
+          <li>Keep install permissions short, and ask for the rest at the moment they are used.</li>
+          <li>Wrap browser APIs early. It costs little and keeps the tools clean.</li>
+        </ul>
+
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li><a href="https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3" target="_blank" rel="noopener">Chrome for Developers, What is Manifest V3</a></li>
+          <li><a href="https://developer.chrome.com/docs/extensions/reference/api/permissions" target="_blank" rel="noopener">Chrome for Developers, chrome.permissions</a></li>
+          <li><a href="https://developer.chrome.com/docs/extensions/reference/api/sidePanel" target="_blank" rel="noopener">Chrome for Developers, chrome.sidePanel</a></li>
+          <li><a href="https://developer.chrome.com/docs/extensions/reference/api/offscreen" target="_blank" rel="noopener">Chrome for Developers, chrome.offscreen</a></li>
+          <li><a href="https://developer.chrome.com/docs/extensions/develop/migrate/remote-hosted-code" target="_blank" rel="noopener">Chrome for Developers, Remotely hosted code</a></li>
+          <li><a href="https://svelte.dev/docs/svelte/overview" target="_blank" rel="noopener">Svelte documentation</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <section class="bg-[var(--paper)]">
+      <div class="mx-auto max-w-4xl px-4 pb-20 sm:px-6">
+        <div class="flex flex-col gap-6 rounded-3xl p-8 text-white sm:flex-row sm:items-center sm:justify-between sm:p-10" style="background:#1b4a3c">
+          <div>
+            <p class="text-xs font-semibold tracking-[.2em] text-white/70 uppercase">The project</p>
+            <p class="f-display mt-2 text-3xl font-extrabold tracking-tight">Winaruz</p>
+            <p class="mt-2 max-w-md text-white/80">A free Chrome extension with more than 30 tools in one window. No account needed.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://winaruz.online/" target="_blank" rel="noopener" class="rounded-full bg-white px-6 py-3 text-sm font-semibold transition hover:bg-white/90" style="color:#1b4a3c">Discover Winaruz →</a>
+            <a href="../../winaruz/" class="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold transition hover:border-white">Project page</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 border-t border-black/10 px-4 py-8 text-sm text-[var(--grey)] sm:px-6">
+    <p>© <span id="year">2026</span> Youness Boualam</p>
+    <p><a href="../../" class="hover:text-black">Home</a> · <a href="../../letmesay/" class="hover:text-black">Let me say</a> · <a href="../../winaruz/" class="hover:text-black">Winaruz</a> · <a href="../../blog/" class="hover:text-black">Blog</a> · <a href="mailto:contact@winaruz.online" class="hover:text-black">contact@winaruz.online</a></p>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Reading progress bar.
+    (() => {
+      const bar = document.querySelector('[data-progress]');
+      const set = () => { const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`; };
+      addEventListener('scroll', set, { passive: true }); set();
+    })();
+    document.querySelectorAll('header details a').forEach(a => a.addEventListener('click', () => a.closest('details').removeAttribute('open')));
+  </script>
+</body>
+</html>

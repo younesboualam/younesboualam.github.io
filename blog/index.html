@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog | Youness Boualam</title>
+  <meta name="description" content="Notes from building Let me say and Winaruz, written by Youness Boualam, a web developer and graphic designer from Morocco.">
+  <meta name="author" content="Youness Boualam">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://younesboualam.github.io/blog/">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Youness Boualam">
+  <meta property="og:title" content="Blog | Youness Boualam">
+  <meta property="og:description" content="Notes from building Let me say and Winaruz, written by Youness Boualam, a web developer and graphic designer from Morocco.">
+  <meta property="og:url" content="https://younesboualam.github.io/blog/">
+  <meta property="og:image" content="https://younesboualam.github.io/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blog | Youness Boualam">
+  <meta name="twitter:description" content="Notes from building Let me say and Winaruz, written by Youness Boualam, a web developer and graphic designer from Morocco.">
+  <meta name="twitter:image" content="https://younesboualam.github.io/assets/img/og.png">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap"></noscript>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/deck.css">
+  <link rel="stylesheet" href="../assets/css/article.css">
+  <style>
+    :root { --ink: #000000; --paper: #ffffff; --brand: #371777; --grey: #6a737b; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "@id": "https://younesboualam.github.io/blog/#blog",
+  "url": "https://younesboualam.github.io/blog/",
+  "name": "Youness Boualam, blog",
+  "inLanguage": "en",
+  "author": {
+    "@id": "https://younesboualam.github.io/#person"
+  },
+  "blogPost": [
+    {
+      "@type": "BlogPosting",
+      "headline": "How I export MP4 videos in the browser for Let me say",
+      "url": "https://younesboualam.github.io/blog/export-mp4-video-in-the-browser/",
+      "datePublished": "2026-11-28"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "How I built Winaruz, a Chrome extension with 30+ tools, in Svelte",
+      "url": "https://younesboualam.github.io/blog/building-winaruz-chrome-extension-svelte/",
+      "datePublished": "2026-11-28"
+    }
+  ]
+}
+  </script>
+</head>
+<body class="font-sans antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-md focus:bg-black focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+  <div class="fixed inset-x-0 top-0 z-50 h-[3px] origin-left scale-x-0 bg-[var(--brand)]" data-progress aria-hidden="true"></div>
+  <header class="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6">
+    <div class="relative mx-auto flex max-w-6xl items-center justify-between rounded-full border border-black/10 bg-white py-2 pr-2 pl-5 shadow-sm">
+      <a href="../" class="f-display text-lg font-bold tracking-tight">Youness Boualam</a>
+      <nav aria-label="Main" class="hidden md:block">
+        <ul class="flex items-center gap-1">
+        <li><a href="../" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black">Home</a></li>
+        <li><a href="../#projects" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black">Projects</a></li>
+        <li><a href="../blog/" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black" aria-current="page">Blog</a></li>
+        <li><a href="../#contact" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="../#contact" class="rounded-full bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white transition hover:brightness-125">Let's talk</a>
+        <details class="group md:hidden">
+          <summary class="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-full border border-black/15 [&::-webkit-details-marker]:hidden" aria-label="Menu">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 4.5h12M2 8h12M2 11.5h12" class="group-open:hidden"/><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" class="hidden group-open:block"/></svg>
+          </summary>
+          <nav aria-label="Main" class="absolute inset-x-0 top-[calc(100%+8px)] rounded-2xl border border-black/10 bg-white p-2 shadow-lg">
+            <ul>
+            <li><a href="../" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5">Home</a></li>
+            <li><a href="../#projects" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5">Projects</a></li>
+            <li><a href="../blog/" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5" aria-current="page">Blog</a></li>
+            <li><a href="../#contact" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5">Contact</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="bg-[var(--brand)] text-white">
+      <div class="mx-auto max-w-6xl px-4 pt-32 pb-16 sm:px-6">
+        <p class="text-xs font-semibold tracking-[.2em] text-white/70 uppercase">Blog</p>
+        <h1 class="f-display mt-3 text-[clamp(3rem,8vw,6.5rem)] leading-[.95] font-extrabold tracking-[-.04em]">Notes from<br>the build.</h1>
+        <p class="mt-6 max-w-xl text-lg text-white/85">How I made Let me say and Winaruz, based on the real code.</p>
+      </div>
+    </section>
+    <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <ul class="grid gap-6">
+        <li>
+          <a href="export-mp4-video-in-the-browser/" class="group block rounded-3xl border border-black/10 p-8 transition hover:border-black/30 sm:p-10">
+            <p class="inline-flex rounded-full px-3 py-1 text-xs font-semibold" style="background:#e8457a;color:#ffffff">Let me say · Web dev</p>
+            <h2 class="f-display mt-4 text-[clamp(1.6rem,3vw,2.4rem)] leading-tight font-extrabold tracking-tight group-hover:text-[var(--brand)]">How I export MP4 videos in the browser for Let me say</h2>
+            <p class="mt-3 max-w-2xl text-[var(--grey)]">Let me say turns a message into a short animation you can download as a video. The video is made in your browser, and my server only stores the finished file.</p>
+            <p class="mt-6 text-sm font-semibold text-[var(--brand)]">Read the article →</p>
+          </a>
+        </li>
+        <li>
+          <a href="building-winaruz-chrome-extension-svelte/" class="group block rounded-3xl border border-black/10 p-8 transition hover:border-black/30 sm:p-10">
+            <p class="inline-flex rounded-full px-3 py-1 text-xs font-semibold" style="background:#f0a04b;color:#1b4a3c">Winaruz · Chrome extension</p>
+            <h2 class="f-display mt-4 text-[clamp(1.6rem,3vw,2.4rem)] leading-tight font-extrabold tracking-tight group-hover:text-[var(--brand)]">How I built Winaruz, a Chrome extension with 30+ tools, in Svelte</h2>
+            <p class="mt-3 max-w-2xl text-[var(--grey)]">Winaruz puts more than 30 tools in one window. To keep that many tools in one codebase, I built a small framework inside the extension that works like Laravel.</p>
+            <p class="mt-6 text-sm font-semibold text-[var(--brand)]">Read the article →</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 border-t border-black/10 px-4 py-8 text-sm text-[var(--grey)] sm:px-6">
+    <p>© <span id="year">2026</span> Youness Boualam</p>
+    <p><a href="../" class="hover:text-black">Home</a> · <a href="../letmesay/" class="hover:text-black">Let me say</a> · <a href="../winaruz/" class="hover:text-black">Winaruz</a> · <a href="../blog/" class="hover:text-black">Blog</a> · <a href="mailto:contact@winaruz.online" class="hover:text-black">contact@winaruz.online</a></p>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Reading progress bar.
+    (() => {
+      const bar = document.querySelector('[data-progress]');
+      const set = () => { const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`; };
+      addEventListener('scroll', set, { passive: true }); set();
+    })();
+    document.querySelectorAll('header details a').forEach(a => a.addEventListener('click', () => a.closest('details').removeAttribute('open')));
+  </script>
+</body>
+</html>

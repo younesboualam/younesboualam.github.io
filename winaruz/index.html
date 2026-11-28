@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Winaruz, a Chrome extension with 30+ tools | Youness Boualam</title>
+  <meta name="description" content="Winaruz is a free Chrome extension I built with more than 30 tools in one window, like tasks, notes, a focus timer and a password manager. No account needed.">
+  <meta name="author" content="Youness Boualam">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://younesboualam.github.io/winaruz/">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Youness Boualam">
+  <meta property="og:title" content="Winaruz, a Chrome extension with 30+ tools | Youness Boualam">
+  <meta property="og:description" content="Winaruz is a free Chrome extension I built with more than 30 tools in one window, like tasks, notes, a focus timer and a password manager. No account needed.">
+  <meta property="og:url" content="https://younesboualam.github.io/winaruz/">
+  <meta property="og:image" content="https://younesboualam.github.io/assets/img/og-winaruz.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Winaruz, a Chrome extension with 30+ tools | Youness Boualam">
+  <meta name="twitter:description" content="Winaruz is a free Chrome extension I built with more than 30 tools in one window, like tasks, notes, a focus timer and a password manager. No account needed.">
+  <meta name="twitter:image" content="https://younesboualam.github.io/assets/img/og-winaruz.jpg">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap"></noscript>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/deck.css">
+  <style>
+    :root { --ink: #000000; --paper: #ffffff; --brand: #371777; --grey: #6a737b; --c: #1b4a3c; --c-ink: #1b4a3c; --c-acc: #f0a04b; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://younesboualam.github.io/winaruz/#page",
+      "url": "https://younesboualam.github.io/winaruz/",
+      "name": "Winaruz, a Chrome extension with 30+ tools | Youness Boualam",
+      "description": "Winaruz is a free Chrome extension I built with more than 30 tools in one window, like tasks, notes, a focus timer and a password manager. No account needed.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://younesboualam.github.io/#website"
+      },
+      "about": {
+        "@id": "https://winaruz.online/#app"
+      },
+      "author": {
+        "@id": "https://younesboualam.github.io/#person"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Winaruz",
+      "url": "https://winaruz.online/",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Chrome, Edge, Brave (desktop)",
+      "softwareVersion": "1.0.1",
+      "downloadUrl": "https://chromewebstore.google.com/detail/winaruz-all-your-daily-to/pbnfnabagamdglagoadfhdjlikkjgkok",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "@id": "https://winaruz.online/#app",
+      "creator": {
+        "@id": "https://younesboualam.github.io/#person"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Youness Boualam",
+          "item": "https://younesboualam.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Winaruz",
+          "item": "https://younesboualam.github.io/winaruz/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="font-sans antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-md focus:bg-black focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+
+  <div class="fixed inset-x-0 top-0 z-50 h-[3px] origin-left scale-x-0 bg-[var(--brand)]" data-progress aria-hidden="true"></div>
+
+  <header class="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6">
+    <div class="relative mx-auto flex max-w-6xl items-center justify-between rounded-full border border-black/10 bg-white py-2 pr-2 pl-5 shadow-sm">
+      <a href="../" class="f-display text-lg font-bold tracking-tight">Youness Boualam</a>
+      <nav aria-label="Main" class="hidden md:block">
+        <ul class="flex items-center gap-1">
+        <li><a href="../" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black">Home</a></li>
+        <li><a href="../#projects" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black" aria-current="page">Projects</a></li>
+        <li><a href="../blog/" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black">Blog</a></li>
+        <li><a href="../#contact" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="../#contact" class="rounded-full bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white transition hover:brightness-125">Let's talk</a>
+        <details class="group md:hidden">
+          <summary class="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-full border border-black/15 [&::-webkit-details-marker]:hidden" aria-label="Menu">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 4.5h12M2 8h12M2 11.5h12" class="group-open:hidden"/><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" class="hidden group-open:block"/></svg>
+          </summary>
+          <nav aria-label="Main" class="absolute inset-x-0 top-[calc(100%+8px)] rounded-2xl border border-black/10 bg-white p-2 shadow-lg">
+            <ul>
+            <li><a href="../" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5">Home</a></li>
+            <li><a href="../#projects" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5" aria-current="page">Projects</a></li>
+            <li><a href="../blog/" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5">Blog</a></li>
+            <li><a href="../#contact" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5">Contact</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <nav class="fixed top-1/2 right-5 z-40 hidden -translate-y-1/2 flex-col items-center gap-2 text-[var(--grey)] lg:flex" aria-label="Slides" data-dots></nav>
+  <div class="fixed bottom-5 left-5 z-40 hidden items-center gap-3 rounded-full border border-black/10 bg-white/90 px-4 py-2 text-xs backdrop-blur lg:flex" aria-hidden="true">
+    <span class="font-bold tabular-nums" data-counter>01 / 07</span><span class="text-[var(--grey)]" data-counter-name>Winaruz</span>
+  </div>
+
+  <main id="main">
+    <!-- 1 Hero -->
+    <section id="overview" class="slide flex items-center bg-[var(--c)] text-white" data-stack data-slide="Winaruz">
+      <div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 pt-28 pb-16 sm:px-6 lg:grid-cols-[1fr_1.1fr]">
+        <div>
+          <nav class="text-xs text-white/75" aria-label="Breadcrumb" data-intro><a href="../" class="underline underline-offset-4 hover:text-white">Home</a> <span aria-hidden="true">/</span> Winaruz</nav>
+          <p class="mt-6 text-xs font-semibold tracking-[.2em] text-white/75 uppercase" data-intro>Project 02 · Chrome extension · Free</p>
+          <h1 class="f-display mt-3 text-[clamp(3.25rem,9vw,7.5rem)] leading-[.92] font-extrabold tracking-[-.04em]" data-intro>Winaruz</h1>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/90" data-intro>A free Chrome extension I built with more than 30 tools in one window, for Chrome, Edge and Brave.</p>
+          <div class="mt-8 flex flex-wrap gap-3" data-intro>
+            <a href="https://winaruz.online/" target="_blank" rel="noopener" class="rounded-full bg-[var(--c-acc)] px-6 py-3 text-sm font-semibold text-[var(--c-ink)] transition hover:brightness-110">Discover Winaruz →</a>
+            <a href="https://chromewebstore.google.com/detail/winaruz-all-your-daily-to/pbnfnabagamdglagoadfhdjlikkjgkok" target="_blank" rel="noopener" class="rounded-full border border-white/50 px-6 py-3 text-sm font-semibold transition hover:border-white">Add to Chrome</a>
+          </div>
+        </div>
+        <a href="https://winaruz.online/" target="_blank" rel="noopener" class="block aspect-[6/5] overflow-hidden rounded-2xl border border-white/25 shadow-2xl shadow-black/25" aria-label="Visit Winaruz" data-intro>
+          <img src="../assets/img/winaruz-tall.webp" width="1000" height="833" alt="Winaruz homepage" class="h-full w-full object-cover object-top" fetchpriority="high">
+        </a>
+      </div>
+      <div class="shade" data-shade></div>
+    </section>
+
+    <!-- 2 Statement -->
+    <section id="idea" class="tall bg-[var(--brand)] text-white" data-slide="The idea">
+      <div class="stage flex min-h-[100svh] items-center">
+        <p class="f-display mx-auto max-w-5xl px-4 py-24 text-center text-[clamp(2rem,5vw,4.25rem)] leading-[1.08] font-bold tracking-tight sm:px-6" data-words>
+          One window opens from the toolbar, with more than 30 tools inside, and your data stays on your computer.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3 Facts -->
+    <section id="numbers" class="slide flex items-center bg-[var(--paper)]" data-stack data-slide="In numbers">
+      <div class="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6">
+        <p class="text-xs font-semibold tracking-[.2em] text-[var(--grey)] uppercase" data-build>In numbers</p>
+        <dl class="mt-8 grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-3">
+            <div class="border-t-2 border-black pt-4" data-build><dt class="text-sm text-[var(--grey)]">Tools</dt><dd class="f-display mt-2 text-[clamp(2.75rem,6vw,5.5rem)] leading-none font-extrabold tracking-[-.03em]">30+</dd></div>
+            <div class="border-t-2 border-black pt-4" data-build><dt class="text-sm text-[var(--grey)]">Browsers</dt><dd class="f-display mt-2 text-[clamp(2.75rem,6vw,5.5rem)] leading-none font-extrabold tracking-[-.03em]">3</dd></div>
+            <div class="border-t-2 border-black pt-4" data-build><dt class="text-sm text-[var(--grey)]">Version</dt><dd class="f-display mt-2 text-[clamp(2.75rem,6vw,5.5rem)] leading-none font-extrabold tracking-[-.03em]">1.0.1</dd></div>
+            <div class="border-t-2 border-black pt-4" data-build><dt class="text-sm text-[var(--grey)]">Started</dt><dd class="f-display mt-2 text-[clamp(2.75rem,6vw,5.5rem)] leading-none font-extrabold tracking-[-.03em]">April 2026</dd></div>
+            <div class="border-t-2 border-black pt-4" data-build><dt class="text-sm text-[var(--grey)]">Price</dt><dd class="f-display mt-2 text-[clamp(2.75rem,6vw,5.5rem)] leading-none font-extrabold tracking-[-.03em]">Free</dd></div>
+        </dl>
+      </div>
+      <div class="shade" data-shade></div>
+    </section>
+
+    <!-- 4 Screenshots: horizontal track -->
+    <section id="screenshots" class="tall bg-[var(--paper)]" data-slide="Screenshots" data-track-wrap>
+      <div class="stage flex flex-col justify-center py-24">
+        <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <p class="text-xs font-semibold tracking-[.2em] text-[var(--grey)] uppercase">Inside Winaruz</p>
+          <h2 class="f-display mt-3 text-[clamp(2.5rem,5vw,4.5rem)] leading-none font-extrabold tracking-[-.03em]">Screenshots</h2>
+        </div>
+        <div class="mt-10 overflow-x-auto lg:overflow-visible">
+          <ul class="flex w-max items-end gap-5 px-4 sm:px-6 lg:pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]" data-track>
+            <li class="shrink-0">
+              <img src="../assets/img/winaruz/home.webp" width="740" height="1300" alt="Winaruz home screen" loading="lazy" decoding="async" class="h-[42vh] w-auto rounded-xl border border-black/10 shadow-lg shadow-black/5 lg:h-[52vh]">
+              <p class="mt-3 text-sm text-[var(--grey)]">Home, with agenda, weather and open tabs.</p>
+            </li>
+            <li class="shrink-0">
+              <img src="../assets/img/winaruz/todos.webp" width="740" height="1300" alt="Winaruz tasks" loading="lazy" decoding="async" class="h-[42vh] w-auto rounded-xl border border-black/10 shadow-lg shadow-black/5 lg:h-[52vh]">
+              <p class="mt-3 text-sm text-[var(--grey)]">Tasks, typed in plain language.</p>
+            </li>
+            <li class="shrink-0">
+              <img src="../assets/img/winaruz/notes.webp" width="740" height="1300" alt="Winaruz notes" loading="lazy" decoding="async" class="h-[42vh] w-auto rounded-xl border border-black/10 shadow-lg shadow-black/5 lg:h-[52vh]">
+              <p class="mt-3 text-sm text-[var(--grey)]">Notes with folders and pins.</p>
+            </li>
+            <li class="shrink-0">
+              <img src="../assets/img/winaruz/pomodoro.webp" width="740" height="1300" alt="Winaruz Pomodoro timer" loading="lazy" decoding="async" class="h-[42vh] w-auto rounded-xl border border-black/10 shadow-lg shadow-black/5 lg:h-[52vh]">
+              <p class="mt-3 text-sm text-[var(--grey)]">Pomodoro timer with presets.</p>
+            </li>
+            <li class="shrink-0">
+              <img src="../assets/img/winaruz/vault.webp" width="740" height="1300" alt="Winaruz password manager" loading="lazy" decoding="async" class="h-[42vh] w-auto rounded-xl border border-black/10 shadow-lg shadow-black/5 lg:h-[52vh]">
+              <p class="mt-3 text-sm text-[var(--grey)]">Password manager with a health score.</p>
+            </li>
+            <li class="shrink-0">
+              <img src="../assets/img/winaruz/tools-page.webp" width="1200" height="844" alt="Winaruz tools page" loading="lazy" decoding="async" class="h-[34vh] w-auto rounded-xl border border-black/10 shadow-lg shadow-black/5 sm:h-[44vh] lg:h-[52vh]">
+              <p class="mt-3 text-sm text-[var(--grey)]">The tools page on winaruz.online.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Details -->
+    <section id="details" class="slide flex items-center bg-[var(--c)] text-white" data-stack data-slide="Details">
+      <div class="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6">
+        <h2 class="f-display text-[clamp(2.5rem,5vw,4.5rem)] leading-none font-extrabold tracking-[-.03em]" data-build>The details</h2>
+        <div class="mt-10 grid gap-5 md:grid-cols-2">
+            <article class="rounded-2xl border border-white/20 bg-white/5 p-6 sm:p-8" data-build>
+              <h3 class="f-display text-2xl font-bold">What it does</h3>
+              <div class="mt-3 space-y-3 leading-relaxed text-white/80"><p><a href="https://winaruz.online/" target="_blank" rel="noopener" class="underline decoration-2 underline-offset-4 decoration-white/60">Winaruz</a> opens one window from the Chrome toolbar. Inside you get tasks, notes, a calendar, a Pomodoro timer with site blocking, screenshots and screen recording, and many smaller tools.</p><p>You choose which tools to keep from the in-app Tool Market, and Ctrl K jumps to any of them.</p></div>
+            </article>
+            <article class="rounded-2xl border border-white/20 bg-white/5 p-6 sm:p-8" data-build>
+              <h3 class="f-display text-2xl font-bold">Passwords and privacy</h3>
+              <div class="mt-3 space-y-3 leading-relaxed text-white/80"><p>The password manager encrypts everything with AES-256 behind a master password, and keeps it on your device. The breach check only sends the first characters of a hash, never the password.</p><p>There is no account and no analytics. Ask AI uses the on-device AI built into Chrome by default, or your own key for Claude, GPT or Gemini.</p></div>
+            </article>
+        </div>
+      </div>
+      <div class="shade" data-shade></div>
+    </section>
+
+    <!-- 6 Stack -->
+    <section id="stack" class="slide flex items-center bg-[var(--paper)]" data-stack data-slide="How I built it">
+      <div class="mx-auto grid w-full max-w-6xl gap-10 px-4 py-24 sm:px-6 lg:grid-cols-2">
+        <div>
+          <p class="text-xs font-semibold tracking-[.2em] text-[var(--grey)] uppercase" data-build>Under the hood</p>
+          <h2 class="f-display mt-3 text-[clamp(2.5rem,5vw,4.5rem)] leading-none font-extrabold tracking-[-.03em]" data-build>How I built it</h2>
+          <p class="mt-6 max-w-lg text-lg leading-relaxed text-[var(--grey)]" data-build>The extension is written in Svelte and runs on Manifest V3. The website at winaruz.online runs on Laravel.</p>
+        </div>
+        <ul class="flex flex-wrap content-center gap-3" aria-label="Technologies">
+            <li class="rounded-full border border-black/15 px-5 py-2.5 text-base font-semibold sm:text-lg" data-build>Svelte</li>
+            <li class="rounded-full border border-black/15 px-5 py-2.5 text-base font-semibold sm:text-lg" data-build>Tailwind CSS</li>
+            <li class="rounded-full border border-black/15 px-5 py-2.5 text-base font-semibold sm:text-lg" data-build>shadcn-svelte</li>
+            <li class="rounded-full border border-black/15 px-5 py-2.5 text-base font-semibold sm:text-lg" data-build>Rollup</li>
+            <li class="rounded-full border border-black/15 px-5 py-2.5 text-base font-semibold sm:text-lg" data-build>Manifest V3</li>
+            <li class="rounded-full border border-black/15 px-5 py-2.5 text-base font-semibold sm:text-lg" data-build>Laravel</li>
+        </ul>
+      </div>
+      <div class="shade" data-shade></div>
+    </section>
+
+    <!-- 7 End -->
+    <section id="try-it" class="slide flex items-center bg-[var(--brand)] text-white" data-stack data-slide="Try it">
+      <canvas class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true" data-particles="contact"></canvas>
+      <div class="relative mx-auto w-full max-w-6xl px-4 py-24 sm:px-6">
+        <p class="text-xs font-semibold tracking-[.2em] text-white/60 uppercase" data-build>Try it</p>
+        <p class="f-display mt-4 text-[clamp(3rem,8vw,7rem)] leading-[.92] font-extrabold tracking-[-.04em]" data-build>Add Winaruz to your browser.</p>
+        <div class="mt-10 flex flex-wrap gap-3" data-build>
+          <a href="https://winaruz.online/" target="_blank" rel="noopener" class="rounded-full bg-white px-6 py-3 text-sm font-semibold text-[var(--brand)] transition hover:bg-white/90">Open Winaruz →</a>
+          <a href="../letmesay/" class="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold transition hover:border-white">Next project: Let me say</a>
+        </div>
+        <p class="mt-20 flex flex-wrap justify-between gap-3 border-t border-white/15 pt-6 text-sm text-white/60">
+          <span>© <span id="year">2026</span> Youness Boualam</span>
+          <span><a href="../" class="text-white hover:text-white/70">Home</a> · <a href="../letmesay/" class="text-white hover:text-white/70">Let me say</a> · <a href="../winaruz/" class="text-white hover:text-white/70">Winaruz</a> · <a href="mailto:contact@winaruz.online" class="text-white hover:text-white/70">contact@winaruz.online</a></span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/js/deck.js" defer></script>
+  <script>
+    // Particles are decoration: load three.js on the visitor's first interaction.
+    (() => {
+      const events = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown'];
+      const go = () => {
+        events.forEach(e => removeEventListener(e, go));
+        const t = document.createElement('script');
+        t.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js';
+        t.onload = () => { const p = document.createElement('script'); p.src = '../assets/js/particles.js'; document.body.appendChild(p); };
+        document.body.appendChild(t);
+      };
+      events.forEach(e => addEventListener(e, go, { once: true, passive: true }));
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+/* Shared slide-deck styles for every page (home and project pages). */
+html { color-scheme: light; scroll-behavior: auto; }
+body { background: var(--paper); color: var(--ink); }
+::selection { background: var(--brand); color: var(--paper); }
+:focus-visible { outline-color: var(--brand); }
+.f-display { font-family: "Bricolage Grotesque", "Inter", system-ui, sans-serif; font-optical-sizing: auto; }
+.slide, .tall { position: relative; }
+.slide { min-height: 100svh; }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .slide[data-stack] { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .tall { height: 260vh; }
+  .tall > .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .js .word { opacity: .14; transition: opacity .15s linear; }
+  .js .word.on { opacity: 1; }
+}
+.dot { display: block; width: 6px; height: 6px; border-radius: 99px; background: currentColor; opacity: .3; transition: all .3s; }
+[aria-current="true"] .dot { height: 22px; opacity: 1; }
+[data-particles] { opacity: 0; transition: opacity 1.2s ease; }
+[data-particles].on { opacity: 1; }
+.shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }

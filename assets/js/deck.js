@@ -48,6 +48,17 @@
     lenis ? lenis.scrollTo(y, { duration: 1.1 }) : scrollTo({ top: y, behavior: reduced.matches ? 'auto' : 'smooth' });
   };
   dots.addEventListener('click', e => { const b = e.target.closest('[data-dot]'); if (b) goTo(+b.dataset.dot); });
+  // In-page links (#projects, #contact…): sticky slides report their stuck position,
+  // so the browser cannot scroll to them on its own once they are stuck. Scroll by slide instead.
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const i = slides.findIndex(s => '#' + s.id === a.getAttribute('href'));
+    if (i < 0) return;
+    e.preventDefault();
+    goTo(i);
+    history.replaceState(null, '', a.getAttribute('href'));
+  });
   addEventListener('keydown', e => {
     if (e.target.closest('input, textarea, select, [contenteditable]')) return;
     const next = ['ArrowDown', 'PageDown'].includes(e.key) || (e.key === ' ' && !e.shiftKey);
@@ -147,3 +158,6 @@
     if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
   }, { rootMargin: '50% 0px' }).observe(v);
 })();
+
+// Mobile menu: close it after a link is tapped.
+document.querySelectorAll('header details a').forEach(a => a.addEventListener('click', () => a.closest('details').removeAttribute('open')));

@@ -100,27 +100,9 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="assets/css/deck.css">
   <style>
     :root { --ink: #000000; --paper: #ffffff; --brand: #371777; --grey: #6a737b; --lms: #e8457a; --wz: #1b4a3c; --wz-acc: #f0a04b; }
-    html { color-scheme: light; scroll-behavior: auto; }
-    body { background: var(--paper); color: var(--ink); }
-    ::selection { background: var(--brand); color: var(--paper); }
-    :focus-visible { outline-color: var(--brand); }
-    .f-display { font-family: "Bricolage Grotesque", "Inter", system-ui, sans-serif; font-optical-sizing: auto; }
-    .slide, .tall { position: relative; }
-    .slide { min-height: 100svh; }
-    @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-      .slide[data-stack] { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-      .tall { height: 260vh; }
-      .tall > .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-      .js .word { opacity: .14; transition: opacity .15s linear; }
-      .js .word.on { opacity: 1; }
-    }
-    .dot { display: block; width: 6px; height: 6px; border-radius: 99px; background: currentColor; opacity: .3; transition: all .3s; }
-    [aria-current="true"] .dot { height: 22px; opacity: 1; }
-    [data-particles] { opacity: 0; transition: opacity 1.2s ease; }
-    [data-particles].on { opacity: 1; }
-    .shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
   </style>
 </head>
 <body class="font-sans antialiased">
@@ -129,9 +111,32 @@
   <div class="fixed inset-x-0 top-0 z-50 h-[3px] origin-left scale-x-0 bg-[var(--brand)]" data-progress aria-hidden="true"></div>
 
   <header class="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6">
-    <div class="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-black/10 bg-white py-2 pr-2 pl-5 shadow-sm">
-      <a href="#s1" class="f-display text-lg font-bold tracking-tight">Youness Boualam</a>
-      <a href="#s7" class="rounded-full bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white transition hover:brightness-125">Let's talk</a>
+    <div class="relative mx-auto flex max-w-6xl items-center justify-between rounded-full border border-black/10 bg-white py-2 pr-2 pl-5 shadow-sm">
+      <a href="#home" class="f-display text-lg font-bold tracking-tight">Youness Boualam</a>
+      <nav aria-label="Main" class="hidden md:block">
+        <ul class="flex items-center gap-1">
+        <li><a href="#home" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black" aria-current="page">Home</a></li>
+        <li><a href="#projects" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black">Projects</a></li>
+        <li><a href="blog/" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black">Blog</a></li>
+        <li><a href="#contact" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="#contact" class="rounded-full bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white transition hover:brightness-125">Let's talk</a>
+        <details class="group md:hidden">
+          <summary class="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-full border border-black/15 [&::-webkit-details-marker]:hidden" aria-label="Menu">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 4.5h12M2 8h12M2 11.5h12" class="group-open:hidden"/><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" class="hidden group-open:block"/></svg>
+          </summary>
+          <nav aria-label="Main" class="absolute inset-x-0 top-[calc(100%+8px)] rounded-2xl border border-black/10 bg-white p-2 shadow-lg">
+            <ul>
+            <li><a href="#home" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5" aria-current="page">Home</a></li>
+            <li><a href="#projects" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5">Projects</a></li>
+            <li><a href="blog/" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5">Blog</a></li>
+            <li><a href="#contact" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5">Contact</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
     </div>
   </header>
 
@@ -142,7 +147,7 @@
 
   <main id="main">
     <!-- 1 Cover -->
-    <section id="s1" class="slide flex items-center bg-[var(--paper)]" data-stack data-slide="Cover">
+    <section id="home" class="slide flex items-center bg-[var(--paper)]" data-stack data-slide="Cover">
       <canvas class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true" data-particles="cover"></canvas>
       <div class="relative mx-auto w-full max-w-6xl px-4 pt-28 pb-16 sm:px-6">
         <p class="mb-6 text-sm font-medium text-[var(--grey)]" data-intro>Web developer &amp; graphic designer · Morocco</p>
@@ -153,8 +158,8 @@
           I'm Youness Boualam. I build websites and web apps, and I design logos. Two of my recent projects are <a href="https://letmesay.online/" class="underline decoration-2 underline-offset-4 decoration-[var(--brand)]" target="_blank" rel="noopener">Let me say</a> and <a href="https://winaruz.online/" class="underline decoration-2 underline-offset-4 decoration-[var(--brand)]" target="_blank" rel="noopener">Winaruz</a>.
         </p>
         <div class="mt-10 flex flex-wrap items-center gap-3" data-intro>
-          <a href="#s3" class="rounded-full bg-[var(--brand)] px-6 py-3 text-sm font-semibold text-white transition hover:brightness-125">See the work ↓</a>
-          <a href="#s5" class="rounded-full border border-black/15 px-6 py-3 text-sm font-semibold transition hover:border-black">Logo design</a>
+          <a href="#projects" class="rounded-full bg-[var(--brand)] px-6 py-3 text-sm font-semibold text-white transition hover:brightness-125">See the work ↓</a>
+          <a href="#logos" class="rounded-full border border-black/15 px-6 py-3 text-sm font-semibold transition hover:border-black">Logo design</a>
         </div>
         <p class="mt-16 hidden text-xs text-[var(--grey)] lg:block" data-intro>Scroll or use the ↓ arrow key</p>
       </div>
@@ -162,7 +167,7 @@
     </section>
 
     <!-- 2 Manifesto -->
-    <section id="s2" class="tall bg-[var(--brand)] text-white" data-slide="Approach">
+    <section id="approach" class="tall bg-[var(--brand)] text-white" data-slide="Approach">
       <div class="stage relative flex min-h-[100svh] items-center overflow-hidden">
         <video class="absolute inset-0 h-full w-full object-cover grayscale" muted loop playsinline preload="none" poster="assets/video/background-poster.jpg" aria-hidden="true" data-bg-video>
           <source src="assets/video/background.mp4" type="video/mp4">
@@ -175,7 +180,7 @@
     </section>
 
     <!-- 3 Let me say -->
-    <section id="s3" class="slide flex items-center bg-[var(--lms)] text-white" data-stack data-slide="Let me say">
+    <section id="projects" class="slide flex items-center bg-[var(--lms)] text-white" data-stack data-slide="Let me say">
       <div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-24 sm:px-6 lg:grid-cols-[1.15fr_1fr]">
         <a href="https://letmesay.online/" class="order-2 block aspect-[6/5] overflow-hidden rounded-2xl border border-white/25 shadow-2xl shadow-black/25 lg:order-1" aria-label="Visit Let me say" data-shot target="_blank" rel="noopener">
           <img src="assets/img/letmesay-tall.webp" width="1000" height="834" alt="Let me say homepage: Don't just send a message. Send a moment." loading="lazy" decoding="async" class="h-full w-full object-cover object-top" data-zoom>
@@ -194,7 +199,7 @@
           </dl>
           <div class="mt-8 flex flex-wrap gap-3" data-build>
             <a href="https://letmesay.online/" class="rounded-full bg-white px-6 py-3 text-sm font-semibold text-[var(--lms)] transition hover:bg-white/90" target="_blank" rel="noopener">Make a surprise link →</a>
-            <a href="https://letmesay.online/blog" class="rounded-full border border-white/50 px-6 py-3 text-sm font-semibold transition hover:border-white" target="_blank" rel="noopener">Read the blog</a>
+            <a href="letmesay/" class="rounded-full border border-white/50 px-6 py-3 text-sm font-semibold transition hover:border-white">See the project</a>
           </div>
         </div>
       </div>
@@ -202,7 +207,7 @@
     </section>
 
     <!-- 4 Winaruz -->
-    <section id="s4" class="slide flex items-center bg-[var(--wz)] text-white" data-stack data-slide="Winaruz">
+    <section id="winaruz" class="slide flex items-center bg-[var(--wz)] text-white" data-stack data-slide="Winaruz">
       <div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-24 sm:px-6 lg:grid-cols-[1.15fr_1fr]">
         <a href="https://winaruz.online/" class="order-2 block aspect-[6/5] overflow-hidden rounded-2xl border border-white/15 shadow-2xl shadow-black/30 lg:order-1" aria-label="Visit Winaruz" data-shot target="_blank" rel="noopener">
           <img src="assets/img/winaruz-tall.webp" width="1000" height="833" alt="Winaruz homepage: Replace a dozen extensions with one private workspace." loading="lazy" decoding="async" class="h-full w-full object-cover object-top" data-zoom>
@@ -221,7 +226,7 @@
           </dl>
           <div class="mt-8 flex flex-wrap gap-3" data-build>
             <a href="https://winaruz.online/" class="rounded-full bg-[var(--wz-acc)] px-6 py-3 text-sm font-semibold text-[var(--wz)] transition hover:brightness-110" target="_blank" rel="noopener">Discover Winaruz →</a>
-            <a href="https://chromewebstore.google.com/detail/winaruz-all-your-daily-to/pbnfnabagamdglagoadfhdjlikkjgkok" class="rounded-full border border-white/25 px-6 py-3 text-sm font-semibold transition hover:border-white" target="_blank" rel="noopener">Add to Chrome</a>
+            <a href="winaruz/" class="rounded-full border border-white/25 px-6 py-3 text-sm font-semibold transition hover:border-white">See the project</a>
           </div>
         </div>
       </div>
@@ -229,7 +234,7 @@
     </section>
 
     <!-- 5 Logos: horizontal track -->
-    <section id="s5" class="tall bg-[var(--paper)]" data-slide="Logo design" data-track-wrap>
+    <section id="logos" class="tall bg-[var(--paper)]" data-slide="Logo design" data-track-wrap>
       <div class="stage flex flex-col justify-center py-24">
         <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <p class="text-xs font-semibold tracking-[.2em] text-[var(--grey)] uppercase">Graphic design</p>
@@ -280,7 +285,7 @@
     </section>
 
     <!-- 7 Contact -->
-    <section id="s7" class="slide flex items-center bg-[var(--brand)] text-white" data-stack data-slide="Contact">
+    <section id="contact" class="slide flex items-center bg-[var(--brand)] text-white" data-stack data-slide="Contact">
       <canvas class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true" data-particles="contact"></canvas>
       <div class="relative mx-auto w-full max-w-6xl px-4 py-24 sm:px-6">
         <p class="text-xs font-semibold tracking-[.2em] text-white/50 uppercase" data-build>Contact</p>
