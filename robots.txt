@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://younesboualam.github.io/sitemap.xml

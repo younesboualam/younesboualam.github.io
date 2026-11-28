@@ -1,0 +1,19 @@
+{
+  "name": "youness-portfolio",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "tailwindcss -i src/input.css -o assets/css/style.css --minify",
+    "dev": "tailwindcss -i src/input.css -o assets/css/style.css --watch",
+    "set-url": "node scripts/set-url.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true
+}
