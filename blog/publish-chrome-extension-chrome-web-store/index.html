@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to publish a Chrome extension on the Chrome Web Store | Youness Boualam</title>
+  <meta name="description" content="How to publish a Chrome extension on the Chrome Web Store. Developer account, ZIP package, store images, the privacy tab, review times and what to do after a rejection.">
+  <meta name="author" content="Youness Boualam">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://younesboualam.github.io/blog/publish-chrome-extension-chrome-web-store/">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Youness Boualam">
+  <meta property="og:title" content="How to publish a Chrome extension on the Chrome Web Store | Youness Boualam">
+  <meta property="og:description" content="How to publish a Chrome extension on the Chrome Web Store. Developer account, ZIP package, store images, the privacy tab, review times and what to do after a rejection.">
+  <meta property="og:url" content="https://younesboualam.github.io/blog/publish-chrome-extension-chrome-web-store/">
+  <meta property="og:image" content="https://younesboualam.github.io/assets/img/og-winaruz.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to publish a Chrome extension on the Chrome Web Store | Youness Boualam">
+  <meta name="twitter:description" content="How to publish a Chrome extension on the Chrome Web Store. Developer account, ZIP package, store images, the privacy tab, review times and what to do after a rejection.">
+  <meta name="twitter:image" content="https://younesboualam.github.io/assets/img/og-winaruz.jpg">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap"></noscript>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/deck.css">
+  <link rel="stylesheet" href="../../assets/css/article.css">
+  <style>
+    :root { --ink: #000000; --paper: #ffffff; --brand: #371777; --grey: #6a737b; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://younesboualam.github.io/blog/publish-chrome-extension-chrome-web-store/#post",
+      "headline": "How to publish a Chrome extension on the Chrome Web Store",
+      "description": "How to publish a Chrome extension on the Chrome Web Store. Developer account, ZIP package, store images, the privacy tab, review times and what to do after a rejection.",
+      "url": "https://younesboualam.github.io/blog/publish-chrome-extension-chrome-web-store/",
+      "mainEntityOfPage": "https://younesboualam.github.io/blog/publish-chrome-extension-chrome-web-store/",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "inLanguage": "en",
+      "image": "https://younesboualam.github.io/assets/img/og-winaruz.jpg",
+      "wordCount": 775,
+      "author": {
+        "@type": "Person",
+        "@id": "https://younesboualam.github.io/#person",
+        "name": "Youness Boualam",
+        "url": "https://younesboualam.github.io/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://younesboualam.github.io/#person",
+        "name": "Youness Boualam"
+      },
+      "isPartOf": {
+        "@id": "https://younesboualam.github.io/blog/#blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://younesboualam.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://younesboualam.github.io/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to publish a Chrome extension on the Chrome Web Store",
+          "item": "https://younesboualam.github.io/blog/publish-chrome-extension-chrome-web-store/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="font-sans antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-md focus:bg-black focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+  <div class="fixed inset-x-0 top-0 z-50 h-[3px] origin-left scale-x-0 bg-[var(--brand)]" data-progress aria-hidden="true"></div>
+  <header class="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6">
+    <div class="relative mx-auto flex max-w-6xl items-center justify-between rounded-full border border-black/10 bg-white py-2 pr-2 pl-5 shadow-sm">
+      <a href="../../" class="f-display text-lg font-bold tracking-tight">Youness Boualam</a>
+      <nav aria-label="Main" class="hidden md:block">
+        <ul class="flex items-center gap-1">
+        <li><a href="../../" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black">Home</a></li>
+        <li><a href="../../#projects" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black">Projects</a></li>
+        <li><a href="../../blog/" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black" aria-current="page">Blog</a></li>
+        <li><a href="../../#contact" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="../../#contact" class="rounded-full bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white transition hover:brightness-125">Let's talk</a>
+        <details class="group md:hidden">
+          <summary class="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-full border border-black/15 [&::-webkit-details-marker]:hidden" aria-label="Menu">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 4.5h12M2 8h12M2 11.5h12" class="group-open:hidden"/><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" class="hidden group-open:block"/></svg>
+          </summary>
+          <nav aria-label="Main" class="absolute inset-x-0 top-[calc(100%+8px)] rounded-2xl border border-black/10 bg-white p-2 shadow-lg">
+            <ul>
+            <li><a href="../../" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5">Home</a></li>
+            <li><a href="../../#projects" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5">Projects</a></li>
+            <li><a href="../../blog/" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5" aria-current="page">Blog</a></li>
+            <li><a href="../../#contact" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5">Contact</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="bg-[var(--brand)] text-white">
+        <div class="mx-auto max-w-6xl px-4 pt-32 pb-16 sm:px-6"><div class="sm:px-5">
+          <nav class="text-xs text-white/70" aria-label="Breadcrumb"><a href="../../" class="underline underline-offset-4 hover:text-white">Home</a> / <a href="../" class="underline underline-offset-4 hover:text-white">Blog</a> / Publish on the Chrome Web Store</nav>
+          <p class="mt-6 inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold text-[var(--brand)]">Chrome extensions</p>
+          <h1 class="f-display mt-4 max-w-4xl text-[clamp(2.25rem,5.5vw,4.25rem)] leading-[1.02] font-extrabold tracking-[-.03em] text-balance">How to publish a Chrome extension on the Chrome Web Store</h1>
+          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-white/85">Your extension works on your machine. This guide covers everything between that and a public listing, based on Google's official documentation.</p>
+          <p class="mt-8 text-sm text-white/70">By <a href="../../" class="text-white underline underline-offset-4">Youness Boualam</a> · <time datetime="2026-11-29">29 November 2026</time> · 4 min read</p>
+        </div></div>
+      </header>
+
+      <div class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16">
+        <div class="prose min-w-0 max-w-[68ch] sm:ps-5 lg:ps-0">
+        <details class="mb-10 border-y border-black/10 py-4 lg:hidden">
+          <summary class="f-display flex cursor-pointer list-none items-center justify-between text-lg font-bold [&::-webkit-details-marker]:hidden">On this page <span class="text-[var(--brand)]" aria-hidden="true">+</span></summary>
+          <ul class="mt-4 -ms-px border-s border-black/10">
+            <li><a href="#account" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Register a developer account</a></li>
+            <li><a href="#package" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Prepare the package</a></li>
+            <li><a href="#upload" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Upload it</a></li>
+            <li><a href="#listing" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Write the store listing</a></li>
+            <li><a href="#privacy" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Fill in the privacy tab</a></li>
+            <li><a href="#review" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Submit for review</a></li>
+            <li><a href="#after" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>After the review</a></li>
+            <li><a href="#faq" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Common questions</a></li>
+            <li><a href="#sources" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Sources</a></li>
+          </ul>
+        </details>
+        <p>Publishing a Chrome extension takes an afternoon of preparation and then a review by Google. Most of the work is in the store listing and the privacy fields, not in the code.</p>
+        <p>Here are the steps in order, with the requirements from Google's own documentation.</p>
+        <div class="takeaways">
+          <p class="takeaways-title">Key takeaways</p>
+          <ul>
+            <li>Register a developer account and pay the one-time registration fee.</li>
+            <li>Zip the extension folder with the manifest and a 128 pixel icon inside.</li>
+            <li>Prepare at least one screenshot at 1280 by 800 pixels.</li>
+            <li>Fill in the privacy tab carefully, with one clear purpose and a reason for every permission.</li>
+            <li>Most reviews take a few days, longer for new developers and broad permissions.</li>
+          </ul>
+        </div>
+
+        <h2 id="account">Register a developer account</h2>
+        <p>Go to the Chrome Web Store developer dashboard, sign in with a Google account, accept the developer agreement and pay the <a href="https://developer.chrome.com/docs/webstore/register" target="_blank" rel="noopener">one-time registration fee</a>.</p>
+        <p>Choose the account email carefully. Google's documentation says you cannot change it after the account is created. A dedicated address for your extensions is usually a good idea.</p>
+        <p>New publishers can have up to two published extensions at first, according to the <a href="https://developer.chrome.com/docs/webstore/publish" target="_blank" rel="noopener">publishing guide</a>.</p>
+
+        <h2 id="package">Prepare the package</h2>
+        <p>Make sure <code>manifest.json</code> is valid and sits at the root of the folder. Remove anything users do not need, like source maps, test files or notes. Then zip the folder.</p>
+        <p>The ZIP must include a 128 by 128 pixel PNG icon. The <a href="https://developer.chrome.com/docs/webstore/images" target="_blank" rel="noopener">image guidelines</a> suggest 96 by 96 pixels of artwork with 16 pixels of transparent space on each side.</p>
+        <p>Code can be minified, but not obfuscated. The <a href="https://developer.chrome.com/docs/webstore/review-process" target="_blank" rel="noopener">review documentation</a> lists obfuscation as not allowed. Manifest V3 also does not allow loading remotely hosted code, so everything the extension runs must be in the ZIP.</p>
+
+        <h2 id="upload">Upload it</h2>
+        <p>In the dashboard, click <strong>Add new item</strong>, choose your ZIP file and upload it. The dashboard then opens the item with several tabs to fill in. Package, Store listing, Privacy, Distribution and Test instructions.</p>
+
+        <h2 id="listing">Write the store listing</h2>
+        <p>The listing is what people see before they install. Write the description for a person who has never heard of your extension. Say what it does in the first sentence, then list the main features.</p>
+        <p>Then add the images. These are the sizes from Google's guidelines.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Image</th><th>Size</th><th>Required</th></tr></thead>
+            <tbody>
+              <tr><td>Store icon</td><td>128 × 128 PNG</td><td>Yes</td></tr>
+              <tr><td>Screenshots</td><td>1280 × 800 or 640 × 400, up to 5</td><td>At least 1</td></tr>
+              <tr><td>Small promo tile</td><td>440 × 280</td><td>No</td></tr>
+              <tr><td>Marquee promo tile</td><td>1400 × 560</td><td>No, but needed to be featured in the marquee</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Use all five screenshots if you can. Show the extension doing real work, with a short caption on each, rather than empty screens.</p>
+
+        <h2 id="privacy">Fill in the privacy tab</h2>
+        <p>This tab causes many delays, so take your time. The <a href="https://developer.chrome.com/docs/webstore/cws-dashboard-privacy" target="_blank" rel="noopener">privacy fields documentation</a> describes each part.</p>
+        <ul>
+          <li>A single purpose description. One narrow purpose that is easy to understand.</li>
+          <li>A justification for each permission in your manifest, written in plain words.</li>
+          <li>A declaration about remote code.</li>
+          <li>The types of user data you collect, and a confirmation that you follow the limited use policy.</li>
+          <li>A link to your privacy policy, which must match what you declared.</li>
+        </ul>
+        <p>If a permission is hard to justify, it is often a sign you do not need it. Remove it, or make it optional.</p>
+
+        <h2 id="review">Submit for review</h2>
+        <p>Add test instructions if the reviewer needs an account or special steps, then click <strong>Submit for review</strong>.</p>
+        <p>Google's documentation says most reviews finish within a few days but can take up to a few weeks. Reviews tend to take longer for new developers, new extensions, extensions that ask for broad host access like all websites, sensitive permissions such as tabs or downloads, and large or complex code. If an item stays pending for more than three weeks, Google suggests contacting developer support.</p>
+
+        <h2 id="after">After the review</h2>
+        <p>Once the item is approved, you have up to 30 days to publish it if you chose to publish it yourself instead of automatically.</p>
+        <p>If it is rejected, Google sends an email that names the policy you broke. Fix that point, upload a new version and submit again. If you think the decision is wrong, the dashboard has an appeal option.</p>
+        <p>Every update goes through review again, so keep the same care with permissions in later versions.</p>
+
+        <h2 id="faq">Common questions</h2>
+        <h3>Do I need a privacy policy if I collect no data?</h3>
+        <p>You still fill in the privacy fields and declare that you collect nothing. A short privacy policy page that says so is the simplest way to stay clear.</p>
+        <h3>Can I publish without screenshots?</h3>
+        <p>No. At least one screenshot is required.</p>
+        <p>Still building the extension? Start with <a href="../how-to-build-a-chrome-extension/">how to build a Chrome extension from A to Z</a>.</p>
+
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li><a href="https://developer.chrome.com/docs/webstore/register" target="_blank" rel="noopener">Chrome for Developers, Register your developer account</a></li>
+          <li><a href="https://developer.chrome.com/docs/webstore/publish" target="_blank" rel="noopener">Chrome for Developers, Publish in the Chrome Web Store</a></li>
+          <li><a href="https://developer.chrome.com/docs/webstore/images" target="_blank" rel="noopener">Chrome for Developers, Supplying images</a></li>
+          <li><a href="https://developer.chrome.com/docs/webstore/cws-dashboard-privacy" target="_blank" rel="noopener">Chrome for Developers, Fill out the privacy fields</a></li>
+          <li><a href="https://developer.chrome.com/docs/webstore/review-process" target="_blank" rel="noopener">Chrome for Developers, Chrome Web Store review process</a></li>
+          <li><a href="https://developer.chrome.com/docs/webstore/program-policies" target="_blank" rel="noopener">Chrome for Developers, Program policies</a></li>
+        </ul>
+        </div>
+      <aside class="hidden lg:order-first lg:block" aria-label="On this page">
+        <nav class="sticky top-28 sm:ps-5">
+          <p class="f-display text-lg font-bold">On this page</p>
+          <ul class="mt-4 -ms-px border-s border-black/10">
+            <li><a href="#account" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Register a developer account</a></li>
+            <li><a href="#package" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Prepare the package</a></li>
+            <li><a href="#upload" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Upload it</a></li>
+            <li><a href="#listing" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Write the store listing</a></li>
+            <li><a href="#privacy" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Fill in the privacy tab</a></li>
+            <li><a href="#review" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Submit for review</a></li>
+            <li><a href="#after" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>After the review</a></li>
+            <li><a href="#faq" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Common questions</a></li>
+            <li><a href="#sources" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Sources</a></li>
+          </ul>
+        </nav>
+      </aside>
+      </div>
+    </article>
+
+    <section class="bg-[var(--paper)]">
+      <div class="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+        <div class="flex flex-col gap-6 rounded-3xl p-8 text-white sm:flex-row sm:items-center sm:justify-between sm:p-10" style="background:#1b4a3c">
+          <div>
+            <p class="text-xs font-semibold tracking-[.2em] text-white/70 uppercase">Next step</p>
+            <p class="f-display mt-2 text-3xl font-extrabold tracking-tight">See a big extension in practice</p>
+            <p class="mt-2 max-w-md text-white/80">Winaruz is my own Chrome extension with more than 30 tools in one window. It is free.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://winaruz.online/" target="_blank" rel="noopener" class="rounded-full bg-white px-6 py-3 text-sm font-semibold transition hover:bg-white/90" style="color:#1b4a3c">Discover Winaruz →</a>
+            <a href="../building-winaruz-chrome-extension-svelte/" class="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold transition hover:border-white">How I built it</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 border-t border-black/10 px-4 py-8 text-sm text-[var(--grey)] sm:px-6">
+    <p>© <span id="year">2026</span> Youness Boualam</p>
+    <p><a href="../../" class="hover:text-black">Home</a> · <a href="../../letmesay/" class="hover:text-black">Let me say</a> · <a href="../../winaruz/" class="hover:text-black">Winaruz</a> · <a href="../../blog/" class="hover:text-black">Blog</a> · <a href="mailto:contact@winaruz.online" class="hover:text-black">contact@winaruz.online</a></p>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Reading progress bar.
+    (() => {
+      const bar = document.querySelector('[data-progress]');
+      const set = () => { const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`; };
+      addEventListener('scroll', set, { passive: true }); set();
+    })();
+    // "On this page": highlight the section being read.
+    (() => {
+      const links = [...document.querySelectorAll('[data-toc-link]')];
+      if (!links.length) return;
+      const ids = [...new Set(links.map(l => l.getAttribute('href').slice(1)))];
+      const heads = ids.map(id => document.getElementById(id)).filter(Boolean);
+      const update = () => {
+        let cur = heads[0]?.id;
+        for (const h of heads) if (h.getBoundingClientRect().top < innerHeight * 0.3) cur = h.id;
+        links.forEach(l => l.setAttribute('aria-current', l.getAttribute('href') === '#' + cur ? 'true' : 'false'));
+      };
+      addEventListener('scroll', update, { passive: true }); update();
+      links.forEach(l => l.addEventListener('click', () => l.closest('details')?.removeAttribute('open')));
+    })();
+    document.querySelectorAll('header details a').forEach(a => a.addEventListener('click', () => a.closest('details').removeAttribute('open')));
+  </script>
+</body>
+</html>

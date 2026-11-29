@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to build a Chrome extension from A to Z (Manifest V3) | Youness Boualam</title>
+  <meta name="description" content="Build a Chrome extension with Manifest V3, step by step. The manifest, a popup, loading it unpacked, a service worker, chrome.storage, permissions and debugging.">
+  <meta name="author" content="Youness Boualam">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://younesboualam.github.io/blog/how-to-build-a-chrome-extension/">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Youness Boualam">
+  <meta property="og:title" content="How to build a Chrome extension from A to Z (Manifest V3) | Youness Boualam">
+  <meta property="og:description" content="Build a Chrome extension with Manifest V3, step by step. The manifest, a popup, loading it unpacked, a service worker, chrome.storage, permissions and debugging.">
+  <meta property="og:url" content="https://younesboualam.github.io/blog/how-to-build-a-chrome-extension/">
+  <meta property="og:image" content="https://younesboualam.github.io/assets/img/og-winaruz.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to build a Chrome extension from A to Z (Manifest V3) | Youness Boualam">
+  <meta name="twitter:description" content="Build a Chrome extension with Manifest V3, step by step. The manifest, a popup, loading it unpacked, a service worker, chrome.storage, permissions and debugging.">
+  <meta name="twitter:image" content="https://younesboualam.github.io/assets/img/og-winaruz.jpg">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap"></noscript>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/deck.css">
+  <link rel="stylesheet" href="../../assets/css/article.css">
+  <style>
+    :root { --ink: #000000; --paper: #ffffff; --brand: #371777; --grey: #6a737b; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://younesboualam.github.io/blog/how-to-build-a-chrome-extension/#post",
+      "headline": "How to build a Chrome extension from A to Z",
+      "description": "Build a Chrome extension with Manifest V3, step by step. The manifest, a popup, loading it unpacked, a service worker, chrome.storage, permissions and debugging.",
+      "url": "https://younesboualam.github.io/blog/how-to-build-a-chrome-extension/",
+      "mainEntityOfPage": "https://younesboualam.github.io/blog/how-to-build-a-chrome-extension/",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "inLanguage": "en",
+      "image": "https://younesboualam.github.io/assets/img/og-winaruz.jpg",
+      "wordCount": 807,
+      "author": {
+        "@type": "Person",
+        "@id": "https://younesboualam.github.io/#person",
+        "name": "Youness Boualam",
+        "url": "https://younesboualam.github.io/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://younesboualam.github.io/#person",
+        "name": "Youness Boualam"
+      },
+      "isPartOf": {
+        "@id": "https://younesboualam.github.io/blog/#blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://younesboualam.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://younesboualam.github.io/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to build a Chrome extension from A to Z",
+          "item": "https://younesboualam.github.io/blog/how-to-build-a-chrome-extension/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="font-sans antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-md focus:bg-black focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+  <div class="fixed inset-x-0 top-0 z-50 h-[3px] origin-left scale-x-0 bg-[var(--brand)]" data-progress aria-hidden="true"></div>
+  <header class="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6">
+    <div class="relative mx-auto flex max-w-6xl items-center justify-between rounded-full border border-black/10 bg-white py-2 pr-2 pl-5 shadow-sm">
+      <a href="../../" class="f-display text-lg font-bold tracking-tight">Youness Boualam</a>
+      <nav aria-label="Main" class="hidden md:block">
+        <ul class="flex items-center gap-1">
+        <li><a href="../../" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black">Home</a></li>
+        <li><a href="../../#projects" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black">Projects</a></li>
+        <li><a href="../../blog/" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black" aria-current="page">Blog</a></li>
+        <li><a href="../../#contact" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="../../#contact" class="rounded-full bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white transition hover:brightness-125">Let's talk</a>
+        <details class="group md:hidden">
+          <summary class="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-full border border-black/15 [&::-webkit-details-marker]:hidden" aria-label="Menu">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 4.5h12M2 8h12M2 11.5h12" class="group-open:hidden"/><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" class="hidden group-open:block"/></svg>
+          </summary>
+          <nav aria-label="Main" class="absolute inset-x-0 top-[calc(100%+8px)] rounded-2xl border border-black/10 bg-white p-2 shadow-lg">
+            <ul>
+            <li><a href="../../" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5">Home</a></li>
+            <li><a href="../../#projects" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5">Projects</a></li>
+            <li><a href="../../blog/" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5" aria-current="page">Blog</a></li>
+            <li><a href="../../#contact" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5">Contact</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="bg-[var(--brand)] text-white">
+        <div class="mx-auto max-w-6xl px-4 pt-32 pb-16 sm:px-6"><div class="sm:px-5">
+          <nav class="text-xs text-white/70" aria-label="Breadcrumb"><a href="../../" class="underline underline-offset-4 hover:text-white">Home</a> / <a href="../" class="underline underline-offset-4 hover:text-white">Blog</a> / Build a Chrome extension</nav>
+          <p class="mt-6 inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold text-[var(--brand)]">Chrome extensions</p>
+          <h1 class="f-display mt-4 max-w-4xl text-[clamp(2.25rem,5.5vw,4.25rem)] leading-[1.02] font-extrabold tracking-[-.03em] text-balance">How to build a Chrome extension from A to Z</h1>
+          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-white/85">A Chrome extension is a folder of HTML, CSS and JavaScript with one manifest file. This guide builds a small working one and explains each part on the way.</p>
+          <p class="mt-8 text-sm text-white/70">By <a href="../../" class="text-white underline underline-offset-4">Youness Boualam</a> · <time datetime="2026-11-29">29 November 2026</time> · 4 min read</p>
+        </div></div>
+      </header>
+
+      <div class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16">
+        <div class="prose min-w-0 max-w-[68ch] sm:ps-5 lg:ps-0">
+        <details class="mb-10 border-y border-black/10 py-4 lg:hidden">
+          <summary class="f-display flex cursor-pointer list-none items-center justify-between text-lg font-bold [&::-webkit-details-marker]:hidden">On this page <span class="text-[var(--brand)]" aria-hidden="true">+</span></summary>
+          <ul class="mt-4 -ms-px border-s border-black/10">
+            <li><a href="#manifest" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Create the folder and the manifest</a></li>
+            <li><a href="#popup" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Add a popup</a></li>
+            <li><a href="#load" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Load it in Chrome</a></li>
+            <li><a href="#service-worker" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Add a service worker for background work</a></li>
+            <li><a href="#storage" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Save data with chrome.storage</a></li>
+            <li><a href="#content-scripts" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Work with web pages</a></li>
+            <li><a href="#permissions" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Ask for as little as possible</a></li>
+            <li><a href="#debug" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Debug it</a></li>
+            <li><a href="#next" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>What comes next</a></li>
+            <li><a href="#sources" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Sources</a></li>
+          </ul>
+        </details>
+        <p>You do not need a framework to build a Chrome extension. You need a folder, a <code>manifest.json</code> file and a bit of HTML and JavaScript. In this guide we build a small extension with a popup that counts clicks and remembers the number.</p>
+        <p>I build my own extension, <a href="https://winaruz.online/" target="_blank" rel="noopener">Winaruz</a>, with the same building blocks, just many more of them.</p>
+        <div class="takeaways">
+          <p class="takeaways-title">Key takeaways</p>
+          <ul>
+            <li>Every extension starts with a manifest.json file at the root of its folder.</li>
+            <li>You test it by loading the folder unpacked from chrome://extensions.</li>
+            <li>Background code runs in a service worker that Chrome stops when idle.</li>
+            <li>Save data with chrome.storage, not in global variables.</li>
+            <li>Ask only for the permissions you need.</li>
+          </ul>
+        </div>
+
+        <h2 id="manifest">Create the folder and the manifest</h2>
+        <p>Create a folder called <code>click-counter</code>. Inside it, create <code>manifest.json</code>. This file tells Chrome the name of the extension, its version and what it contains.</p>
+        <pre><code>{
+  "manifest_version": 3,
+  "name": "Click Counter",
+  "description": "Counts your clicks and remembers the total.",
+  "version": "1.0",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": ["storage"]
+}</code></pre>
+        <p><code>manifest_version</code> must be 3. The <code>action</code> key adds a button in the toolbar, and <code>default_popup</code> is the page that opens when you click it. The <code>storage</code> permission lets us save the count.</p>
+
+        <h2 id="popup">Add a popup</h2>
+        <p>Create <code>popup.html</code> next to the manifest.</p>
+        <pre><code>&lt;!doctype html&gt;
+&lt;html&gt;
+  &lt;body style="width: 200px; font-family: sans-serif"&gt;
+    &lt;p&gt;Clicks: &lt;strong id="count"&gt;0&lt;/strong&gt;&lt;/p&gt;
+    &lt;button id="add"&gt;Click me&lt;/button&gt;
+    &lt;script src="popup.js"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <p>Extensions cannot run inline JavaScript, so the script goes in its own file, <code>popup.js</code>.</p>
+        <pre><code>const count = document.getElementById('count');
+const button = document.getElementById('add');
+
+chrome.storage.local.get({ clicks: 0 }).then(({ clicks }) =&gt; {
+  count.textContent = clicks;
+});
+
+button.addEventListener('click', async () =&gt; {
+  const { clicks } = await chrome.storage.local.get({ clicks: 0 });
+  await chrome.storage.local.set({ clicks: clicks + 1 });
+  count.textContent = clicks + 1;
+});</code></pre>
+
+        <h2 id="load">Load it in Chrome</h2>
+        <p>Open <code>chrome://extensions</code>, turn on <strong>Developer mode</strong> in the top right corner, click <strong>Load unpacked</strong> and select your folder. The extension appears in the list and its button appears in the toolbar, sometimes behind the puzzle icon.</p>
+        <p>Click the button and the popup opens. Close it and open it again, and the count is still there, because it lives in storage.</p>
+        <p>When you change the manifest or background code, click the reload icon on the extension card. Changes to the popup show up the next time you open it.</p>
+
+        <h2 id="service-worker">Add a service worker for background work</h2>
+        <p>Code that must run without the popup open, like alarms or reacting to new tabs, goes in a service worker. Register it in the manifest with the <a href="https://developer.chrome.com/docs/extensions/reference/manifest/background" target="_blank" rel="noopener">background key</a>.</p>
+        <pre><code>"background": {
+  "service_worker": "background.js"
+}</code></pre>
+        <pre><code>// background.js
+chrome.runtime.onInstalled.addListener(() =&gt; {
+  chrome.storage.local.set({ clicks: 0 });
+});</code></pre>
+        <p>Two rules from the <a href="https://developer.chrome.com/docs/extensions/develop/concepts/service-workers/lifecycle" target="_blank" rel="noopener">service worker lifecycle docs</a> matter a lot. The worker has no access to the page DOM, and Chrome stops it after about 30 seconds without events. When it stops, every global variable is lost, so anything you need later must be saved in storage.</p>
+
+        <h2 id="storage">Save data with chrome.storage</h2>
+        <p>The <a href="https://developer.chrome.com/docs/extensions/reference/api/storage" target="_blank" rel="noopener">chrome.storage API</a> has several areas. Choose based on what you store.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Area</th><th>Use it for</th><th>Size limit</th></tr></thead>
+            <tbody>
+              <tr><td><code>local</code></td><td>Most data, kept on this device</td><td>10 MB, more with <code>unlimitedStorage</code></td></tr>
+              <tr><td><code>sync</code></td><td>Small settings that follow the user's Chrome account</td><td>About 100 KB, 8 KB per item</td></tr>
+              <tr><td><code>session</code></td><td>Temporary data, kept in memory</td><td>10 MB, cleared when the browser restarts</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The web <code>localStorage</code> API is not available in service workers, so use <code>chrome.storage</code> everywhere for consistency.</p>
+
+        <h2 id="content-scripts">Work with web pages</h2>
+        <p>To read or change a web page, you use a <a href="https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts" target="_blank" rel="noopener">content script</a>. It runs inside the page and can read its DOM. It talks to the rest of your extension with messages.</p>
+        <pre><code>"content_scripts": [
+  {
+    "matches": ["https://example.com/*"],
+    "js": ["content.js"]
+  }
+]</code></pre>
+        <p>Keep <code>matches</code> as narrow as you can. An extension that runs on every website gets a stronger warning at install and a longer review in the Chrome Web Store.</p>
+
+        <h2 id="permissions">Ask for as little as possible</h2>
+        <p>Every permission in the manifest is shown to users before they install. Fewer permissions mean more installs and an easier review.</p>
+        <p>If a feature needs a permission that only some users will use, list it under <code>optional_permissions</code> and request it with the <a href="https://developer.chrome.com/docs/extensions/reference/api/permissions" target="_blank" rel="noopener">chrome.permissions API</a> when the user turns that feature on. In Winaruz, most tools work this way.</p>
+
+        <h2 id="debug">Debug it</h2>
+        <ul>
+          <li>Right click inside the popup and choose <strong>Inspect</strong> to open DevTools for it.</li>
+          <li>On <code>chrome://extensions</code>, the extension card has a link to inspect the service worker.</li>
+          <li>Errors also show up on the card through an <strong>Errors</strong> button.</li>
+        </ul>
+
+        <h2 id="next">What comes next</h2>
+        <p>Add an icon, a real design and the features you need. When it works well, the next step is the store. I wrote a separate guide on <a href="../publish-chrome-extension-chrome-web-store/">how to publish a Chrome extension on the Chrome Web Store</a>.</p>
+        <p>If you want to see how a much larger extension can be organised, read <a href="../building-winaruz-chrome-extension-svelte/">how I built Winaruz with 30+ tools in Svelte</a>.</p>
+
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li><a href="https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world" target="_blank" rel="noopener">Chrome for Developers, Hello World tutorial</a></li>
+          <li><a href="https://developer.chrome.com/docs/extensions/reference/manifest/background" target="_blank" rel="noopener">Chrome for Developers, manifest background key</a></li>
+          <li><a href="https://developer.chrome.com/docs/extensions/develop/concepts/service-workers/lifecycle" target="_blank" rel="noopener">Chrome for Developers, service worker lifecycle</a></li>
+          <li><a href="https://developer.chrome.com/docs/extensions/reference/api/storage" target="_blank" rel="noopener">Chrome for Developers, chrome.storage</a></li>
+          <li><a href="https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts" target="_blank" rel="noopener">Chrome for Developers, content scripts</a></li>
+          <li><a href="https://developer.chrome.com/docs/extensions/reference/api/permissions" target="_blank" rel="noopener">Chrome for Developers, chrome.permissions</a></li>
+        </ul>
+        </div>
+      <aside class="hidden lg:order-first lg:block" aria-label="On this page">
+        <nav class="sticky top-28 sm:ps-5">
+          <p class="f-display text-lg font-bold">On this page</p>
+          <ul class="mt-4 -ms-px border-s border-black/10">
+            <li><a href="#manifest" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Create the folder and the manifest</a></li>
+            <li><a href="#popup" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Add a popup</a></li>
+            <li><a href="#load" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Load it in Chrome</a></li>
+            <li><a href="#service-worker" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Add a service worker for background work</a></li>
+            <li><a href="#storage" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Save data with chrome.storage</a></li>
+            <li><a href="#content-scripts" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Work with web pages</a></li>
+            <li><a href="#permissions" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Ask for as little as possible</a></li>
+            <li><a href="#debug" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Debug it</a></li>
+            <li><a href="#next" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>What comes next</a></li>
+            <li><a href="#sources" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Sources</a></li>
+          </ul>
+        </nav>
+      </aside>
+      </div>
+    </article>
+
+    <section class="bg-[var(--paper)]">
+      <div class="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+        <div class="flex flex-col gap-6 rounded-3xl p-8 text-white sm:flex-row sm:items-center sm:justify-between sm:p-10" style="background:#1b4a3c">
+          <div>
+            <p class="text-xs font-semibold tracking-[.2em] text-white/70 uppercase">Next step</p>
+            <p class="f-display mt-2 text-3xl font-extrabold tracking-tight">See a big extension in practice</p>
+            <p class="mt-2 max-w-md text-white/80">Winaruz is my own Chrome extension with more than 30 tools in one window. It is free.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://winaruz.online/" target="_blank" rel="noopener" class="rounded-full bg-white px-6 py-3 text-sm font-semibold transition hover:bg-white/90" style="color:#1b4a3c">Discover Winaruz →</a>
+            <a href="../building-winaruz-chrome-extension-svelte/" class="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold transition hover:border-white">How I built it</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 border-t border-black/10 px-4 py-8 text-sm text-[var(--grey)] sm:px-6">
+    <p>© <span id="year">2026</span> Youness Boualam</p>
+    <p><a href="../../" class="hover:text-black">Home</a> · <a href="../../letmesay/" class="hover:text-black">Let me say</a> · <a href="../../winaruz/" class="hover:text-black">Winaruz</a> · <a href="../../blog/" class="hover:text-black">Blog</a> · <a href="mailto:contact@winaruz.online" class="hover:text-black">contact@winaruz.online</a></p>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Reading progress bar.
+    (() => {
+      const bar = document.querySelector('[data-progress]');
+      const set = () => { const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`; };
+      addEventListener('scroll', set, { passive: true }); set();
+    })();
+    // "On this page": highlight the section being read.
+    (() => {
+      const links = [...document.querySelectorAll('[data-toc-link]')];
+      if (!links.length) return;
+      const ids = [...new Set(links.map(l => l.getAttribute('href').slice(1)))];
+      const heads = ids.map(id => document.getElementById(id)).filter(Boolean);
+      const update = () => {
+        let cur = heads[0]?.id;
+        for (const h of heads) if (h.getBoundingClientRect().top < innerHeight * 0.3) cur = h.id;
+        links.forEach(l => l.setAttribute('aria-current', l.getAttribute('href') === '#' + cur ? 'true' : 'false'));
+      };
+      addEventListener('scroll', update, { passive: true }); update();
+      links.forEach(l => l.addEventListener('click', () => l.closest('details')?.removeAttribute('open')));
+    })();
+    document.querySelectorAll('header details a').forEach(a => a.addEventListener('click', () => a.closest('details').removeAttribute('open')));
+  </script>
+</body>
+</html>

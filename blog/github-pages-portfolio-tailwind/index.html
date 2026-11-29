@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to put a static portfolio on GitHub Pages, with Tailwind and SEO | Youness Boualam</title>
+  <meta name="description" content="Publish a static HTML portfolio on GitHub Pages for free. Repository name, Tailwind CSS build, .nojekyll, SEO tags, sitemap and Google Search Console verification.">
+  <meta name="author" content="Youness Boualam">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://younesboualam.github.io/blog/github-pages-portfolio-tailwind/">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Youness Boualam">
+  <meta property="og:title" content="How to put a static portfolio on GitHub Pages, with Tailwind and SEO | Youness Boualam">
+  <meta property="og:description" content="Publish a static HTML portfolio on GitHub Pages for free. Repository name, Tailwind CSS build, .nojekyll, SEO tags, sitemap and Google Search Console verification.">
+  <meta property="og:url" content="https://younesboualam.github.io/blog/github-pages-portfolio-tailwind/">
+  <meta property="og:image" content="https://younesboualam.github.io/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to put a static portfolio on GitHub Pages, with Tailwind and SEO | Youness Boualam">
+  <meta name="twitter:description" content="Publish a static HTML portfolio on GitHub Pages for free. Repository name, Tailwind CSS build, .nojekyll, SEO tags, sitemap and Google Search Console verification.">
+  <meta name="twitter:image" content="https://younesboualam.github.io/assets/img/og.png">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap"></noscript>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/deck.css">
+  <link rel="stylesheet" href="../../assets/css/article.css">
+  <style>
+    :root { --ink: #000000; --paper: #ffffff; --brand: #371777; --grey: #6a737b; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://younesboualam.github.io/blog/github-pages-portfolio-tailwind/#post",
+      "headline": "How to put a static portfolio on GitHub Pages",
+      "description": "Publish a static HTML portfolio on GitHub Pages for free. Repository name, Tailwind CSS build, .nojekyll, SEO tags, sitemap and Google Search Console verification.",
+      "url": "https://younesboualam.github.io/blog/github-pages-portfolio-tailwind/",
+      "mainEntityOfPage": "https://younesboualam.github.io/blog/github-pages-portfolio-tailwind/",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "inLanguage": "en",
+      "image": "https://younesboualam.github.io/assets/img/og.png",
+      "wordCount": 732,
+      "author": {
+        "@type": "Person",
+        "@id": "https://younesboualam.github.io/#person",
+        "name": "Youness Boualam",
+        "url": "https://younesboualam.github.io/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://younesboualam.github.io/#person",
+        "name": "Youness Boualam"
+      },
+      "isPartOf": {
+        "@id": "https://younesboualam.github.io/blog/#blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://younesboualam.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://younesboualam.github.io/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to put a static portfolio on GitHub Pages",
+          "item": "https://younesboualam.github.io/blog/github-pages-portfolio-tailwind/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="font-sans antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-md focus:bg-black focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+  <div class="fixed inset-x-0 top-0 z-50 h-[3px] origin-left scale-x-0 bg-[var(--brand)]" data-progress aria-hidden="true"></div>
+  <header class="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6">
+    <div class="relative mx-auto flex max-w-6xl items-center justify-between rounded-full border border-black/10 bg-white py-2 pr-2 pl-5 shadow-sm">
+      <a href="../../" class="f-display text-lg font-bold tracking-tight">Youness Boualam</a>
+      <nav aria-label="Main" class="hidden md:block">
+        <ul class="flex items-center gap-1">
+        <li><a href="../../" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black">Home</a></li>
+        <li><a href="../../#projects" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black">Projects</a></li>
+        <li><a href="../../blog/" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black" aria-current="page">Blog</a></li>
+        <li><a href="../../#contact" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="../../#contact" class="rounded-full bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white transition hover:brightness-125">Let's talk</a>
+        <details class="group md:hidden">
+          <summary class="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-full border border-black/15 [&::-webkit-details-marker]:hidden" aria-label="Menu">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 4.5h12M2 8h12M2 11.5h12" class="group-open:hidden"/><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" class="hidden group-open:block"/></svg>
+          </summary>
+          <nav aria-label="Main" class="absolute inset-x-0 top-[calc(100%+8px)] rounded-2xl border border-black/10 bg-white p-2 shadow-lg">
+            <ul>
+            <li><a href="../../" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5">Home</a></li>
+            <li><a href="../../#projects" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5">Projects</a></li>
+            <li><a href="../../blog/" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5" aria-current="page">Blog</a></li>
+            <li><a href="../../#contact" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5">Contact</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="bg-[var(--brand)] text-white">
+        <div class="mx-auto max-w-6xl px-4 pt-32 pb-16 sm:px-6"><div class="sm:px-5">
+          <nav class="text-xs text-white/70" aria-label="Breadcrumb"><a href="../../" class="underline underline-offset-4 hover:text-white">Home</a> / <a href="../" class="underline underline-offset-4 hover:text-white">Blog</a> / Portfolio on GitHub Pages</nav>
+          <p class="mt-6 inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold text-[var(--brand)]">Web dev</p>
+          <h1 class="f-display mt-4 max-w-4xl text-[clamp(2.25rem,5.5vw,4.25rem)] leading-[1.02] font-extrabold tracking-[-.03em] text-balance">How to put a static portfolio on GitHub Pages</h1>
+          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-white/85">GitHub Pages hosts a static site for free at username.github.io. This is how I set up this portfolio, from an empty folder to a page Google can find.</p>
+          <p class="mt-8 text-sm text-white/70">By <a href="../../" class="text-white underline underline-offset-4">Youness Boualam</a> · <time datetime="2026-11-29">29 November 2026</time> · 3 min read</p>
+        </div></div>
+      </header>
+
+      <div class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16">
+        <div class="prose min-w-0 max-w-[68ch] sm:ps-5 lg:ps-0">
+        <details class="mb-10 border-y border-black/10 py-4 lg:hidden">
+          <summary class="f-display flex cursor-pointer list-none items-center justify-between text-lg font-bold [&::-webkit-details-marker]:hidden">On this page <span class="text-[var(--brand)]" aria-hidden="true">+</span></summary>
+          <ul class="mt-4 -ms-px border-s border-black/10">
+            <li><a href="#repo" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Create the repository</a></li>
+            <li><a href="#files" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Add the files</a></li>
+            <li><a href="#tailwind" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Build Tailwind with the CLI</a></li>
+            <li><a href="#publish" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Push and publish</a></li>
+            <li><a href="#seo" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Add the SEO basics</a></li>
+            <li><a href="#search-console" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Verify it in Search Console</a></li>
+            <li><a href="#speed" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Keep it fast</a></li>
+            <li><a href="#faq" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Common questions</a></li>
+            <li><a href="#sources" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Sources</a></li>
+          </ul>
+        </details>
+        <p>A portfolio does not need a server. Plain HTML and CSS on GitHub Pages is free, fast and easy to update with a push. This site you are reading runs exactly that way.</p>
+        <div class="takeaways">
+          <p class="takeaways-title">Key takeaways</p>
+          <ul>
+            <li>Name the repository username.github.io to get a site at that address.</li>
+            <li>Put index.html at the root and add an empty .nojekyll file.</li>
+            <li>Build Tailwind with its CLI and commit the generated CSS.</li>
+            <li>Add a title, description, canonical URL, robots.txt and sitemap.xml.</li>
+            <li>Verify the site in Search Console with a URL prefix property and the HTML tag method.</li>
+          </ul>
+        </div>
+
+        <h2 id="repo">Create the repository</h2>
+        <p>On GitHub, create a new repository named <code>username.github.io</code>, with your own username. The <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener">GitHub documentation</a> says the name must be lowercase, even if your username has capitals. On a free account, the repository must be public.</p>
+        <p>A repository with that name becomes your user site, at <code>https://username.github.io/</code>. Any other repository can become a project site at <code>username.github.io/repository-name</code>.</p>
+
+        <h2 id="files">Add the files</h2>
+        <p>GitHub Pages looks for an <code>index.html</code> file at the top of the publishing folder. Put your page there, with images and CSS in subfolders.</p>
+        <p>By default, GitHub Pages builds sites with Jekyll. For a plain HTML site you do not need it, and it can hide folders whose names start with an underscore. Add an empty file named <code>.nojekyll</code> at the root to turn it off.</p>
+        <pre><code>username.github.io/
+  index.html
+  .nojekyll
+  favicon.svg
+  robots.txt
+  sitemap.xml
+  assets/
+    css/style.css
+    img/</code></pre>
+
+        <h2 id="tailwind">Build Tailwind with the CLI</h2>
+        <p>The Tailwind CDN script is handy for testing but not for a live site. Use the <a href="https://tailwindcss.com/docs/installation/tailwind-cli" target="_blank" rel="noopener">Tailwind CLI</a> instead, which writes a small CSS file with only the classes you use.</p>
+        <pre><code>npm install tailwindcss @tailwindcss/cli</code></pre>
+        <p>Create <code>src/input.css</code> with one line.</p>
+        <pre><code>@import "tailwindcss";</code></pre>
+        <p>Then build the CSS. Run it again every time you change the HTML, or use <code>--watch</code> while you work.</p>
+        <pre><code>npx @tailwindcss/cli -i ./src/input.css -o ./assets/css/style.css --minify</code></pre>
+        <p>Commit the generated <code>style.css</code>. GitHub Pages serves files as they are and does not run your build. Add <code>node_modules/</code> to <code>.gitignore</code>.</p>
+
+        <h2 id="publish">Push and publish</h2>
+        <p>Push to the <code>main</code> branch. In the repository, open <strong>Settings</strong>, then <strong>Pages</strong>, and choose <strong>Deploy from a branch</strong> with <code>main</code> and the root folder. GitHub's documentation says changes can take up to 10 minutes to appear. For me it is usually under a minute.</p>
+
+        <h2 id="seo">Add the SEO basics</h2>
+        <p>Search engines need a few things to understand the page. Add them in the <code>head</code> of every page.</p>
+        <pre><code>&lt;title&gt;Your Name | Web developer&lt;/title&gt;
+&lt;meta name="description" content="One clear sentence about you and your work."&gt;
+&lt;link rel="canonical" href="https://username.github.io/"&gt;
+&lt;meta property="og:image" content="https://username.github.io/og.png"&gt;</code></pre>
+        <p>Add a <code>robots.txt</code> that allows crawling and points to your sitemap, and a <code>sitemap.xml</code> that lists your pages. Google's <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap" target="_blank" rel="noopener">sitemap guide</a> shows the format.</p>
+        <pre><code>User-agent: *
+Allow: /
+
+Sitemap: https://username.github.io/sitemap.xml</code></pre>
+        <p>If your portfolio links to your own projects, write normal links with descriptive text. Do not add <code>rel="nofollow"</code> to them, so they pass value to the sites they point to.</p>
+
+        <h2 id="search-console">Verify it in Search Console</h2>
+        <p>You do not control the DNS of <code>github.io</code>, so you cannot add a Domain property. Add a URL prefix property with your full address instead. The <a href="https://support.google.com/webmasters/answer/9008080" target="_blank" rel="noopener">Search Console help page</a> lists the methods that work for URL prefix properties, and the HTML tag is the simplest for a static site.</p>
+        <p>Copy the meta tag Google gives you into the <code>head</code> of <code>index.html</code>, push, wait until it is live, then click <strong>Verify</strong>. After that, open <strong>Sitemaps</strong> and submit <code>sitemap.xml</code>.</p>
+        <p>Do not worry if the sitemap first shows "Couldn't fetch". Mine did for a while after I submitted it, even though the file was valid. Use URL Inspection and <strong>Request indexing</strong> on your home page in the meantime.</p>
+
+        <h2 id="speed">Keep it fast</h2>
+        <p>A static page is fast by default, but a few things still slow it down. On this site, mobile PageSpeed went from 85 to 91 after these changes.</p>
+        <ul>
+          <li>Load Google Fonts without blocking the first paint.</li>
+          <li>Show the main heading right away, without a fade in animation on mobile.</li>
+          <li>Load heavy scripts, videos and images below the fold only when needed.</li>
+        </ul>
+
+        <h2 id="faq">Common questions</h2>
+        <h3>Can I use a custom domain?</h3>
+        <p>Yes. GitHub Pages supports custom domains, configured in the same Pages settings. You then also control DNS, so you can add a Domain property in Search Console.</p>
+        <h3>Can I run PHP or a database on GitHub Pages?</h3>
+        <p>No. GitHub's documentation states that Pages does not support server side languages. It serves static files only.</p>
+
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener">GitHub Docs, Creating a GitHub Pages site</a></li>
+          <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages" target="_blank" rel="noopener">GitHub Docs, About GitHub Pages</a></li>
+          <li><a href="https://tailwindcss.com/docs/installation/tailwind-cli" target="_blank" rel="noopener">Tailwind CSS, Tailwind CLI installation</a></li>
+          <li><a href="https://support.google.com/webmasters/answer/9008080" target="_blank" rel="noopener">Google Search Console Help, Verify your site ownership</a></li>
+          <li><a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap" target="_blank" rel="noopener">Google Search Central, Build and submit a sitemap</a></li>
+        </ul>
+        </div>
+      <aside class="hidden lg:order-first lg:block" aria-label="On this page">
+        <nav class="sticky top-28 sm:ps-5">
+          <p class="f-display text-lg font-bold">On this page</p>
+          <ul class="mt-4 -ms-px border-s border-black/10">
+            <li><a href="#repo" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Create the repository</a></li>
+            <li><a href="#files" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Add the files</a></li>
+            <li><a href="#tailwind" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Build Tailwind with the CLI</a></li>
+            <li><a href="#publish" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Push and publish</a></li>
+            <li><a href="#seo" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Add the SEO basics</a></li>
+            <li><a href="#search-console" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Verify it in Search Console</a></li>
+            <li><a href="#speed" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Keep it fast</a></li>
+            <li><a href="#faq" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Common questions</a></li>
+            <li><a href="#sources" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Sources</a></li>
+          </ul>
+        </nav>
+      </aside>
+      </div>
+    </article>
+
+    <section class="bg-[var(--paper)]">
+      <div class="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+        <div class="flex flex-col gap-6 rounded-3xl p-8 text-white sm:flex-row sm:items-center sm:justify-between sm:p-10" style="background:#371777">
+          <div>
+            <p class="text-xs font-semibold tracking-[.2em] text-white/70 uppercase">Next step</p>
+            <p class="f-display mt-2 text-3xl font-extrabold tracking-tight">Need a logo or a website?</p>
+            <p class="mt-2 max-w-md text-white/80">I design logos and build websites and web apps. Send me a short message about your project.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="mailto:contact@winaruz.online"  class="rounded-full bg-white px-6 py-3 text-sm font-semibold transition hover:bg-white/90" style="color:#371777">Email me →</a>
+            <a href="../../#logos" class="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold transition hover:border-white">See my logos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 border-t border-black/10 px-4 py-8 text-sm text-[var(--grey)] sm:px-6">
+    <p>© <span id="year">2026</span> Youness Boualam</p>
+    <p><a href="../../" class="hover:text-black">Home</a> · <a href="../../letmesay/" class="hover:text-black">Let me say</a> · <a href="../../winaruz/" class="hover:text-black">Winaruz</a> · <a href="../../blog/" class="hover:text-black">Blog</a> · <a href="mailto:contact@winaruz.online" class="hover:text-black">contact@winaruz.online</a></p>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Reading progress bar.
+    (() => {
+      const bar = document.querySelector('[data-progress]');
+      const set = () => { const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`; };
+      addEventListener('scroll', set, { passive: true }); set();
+    })();
+    // "On this page": highlight the section being read.
+    (() => {
+      const links = [...document.querySelectorAll('[data-toc-link]')];
+      if (!links.length) return;
+      const ids = [...new Set(links.map(l => l.getAttribute('href').slice(1)))];
+      const heads = ids.map(id => document.getElementById(id)).filter(Boolean);
+      const update = () => {
+        let cur = heads[0]?.id;
+        for (const h of heads) if (h.getBoundingClientRect().top < innerHeight * 0.3) cur = h.id;
+        links.forEach(l => l.setAttribute('aria-current', l.getAttribute('href') === '#' + cur ? 'true' : 'false'));
+      };
+      addEventListener('scroll', update, { passive: true }); update();
+      links.forEach(l => l.addEventListener('click', () => l.closest('details')?.removeAttribute('open')));
+    })();
+    document.querySelectorAll('header details a').forEach(a => a.addEventListener('click', () => a.closest('details').removeAttribute('open')));
+  </script>
+</body>
+</html>

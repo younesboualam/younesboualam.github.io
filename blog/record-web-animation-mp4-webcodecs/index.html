@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to record a web animation as an MP4 in the browser | Youness Boualam</title>
+  <meta name="description" content="Record a canvas or HTML animation as an MP4 file in the browser with WebCodecs and Mediabunny, frame by frame, with no server. Includes working code.">
+  <meta name="author" content="Youness Boualam">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://younesboualam.github.io/blog/record-web-animation-mp4-webcodecs/">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Youness Boualam">
+  <meta property="og:title" content="How to record a web animation as an MP4 in the browser | Youness Boualam">
+  <meta property="og:description" content="Record a canvas or HTML animation as an MP4 file in the browser with WebCodecs and Mediabunny, frame by frame, with no server. Includes working code.">
+  <meta property="og:url" content="https://younesboualam.github.io/blog/record-web-animation-mp4-webcodecs/">
+  <meta property="og:image" content="https://younesboualam.github.io/assets/img/og-letmesay.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to record a web animation as an MP4 in the browser | Youness Boualam">
+  <meta name="twitter:description" content="Record a canvas or HTML animation as an MP4 file in the browser with WebCodecs and Mediabunny, frame by frame, with no server. Includes working code.">
+  <meta name="twitter:image" content="https://younesboualam.github.io/assets/img/og-letmesay.jpg">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap"></noscript>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/deck.css">
+  <link rel="stylesheet" href="../../assets/css/article.css">
+  <style>
+    :root { --ink: #000000; --paper: #ffffff; --brand: #371777; --grey: #6a737b; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://younesboualam.github.io/blog/record-web-animation-mp4-webcodecs/#post",
+      "headline": "How to record a web animation as an MP4 in the browser",
+      "description": "Record a canvas or HTML animation as an MP4 file in the browser with WebCodecs and Mediabunny, frame by frame, with no server. Includes working code.",
+      "url": "https://younesboualam.github.io/blog/record-web-animation-mp4-webcodecs/",
+      "mainEntityOfPage": "https://younesboualam.github.io/blog/record-web-animation-mp4-webcodecs/",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "inLanguage": "en",
+      "image": "https://younesboualam.github.io/assets/img/og-letmesay.jpg",
+      "wordCount": 798,
+      "author": {
+        "@type": "Person",
+        "@id": "https://younesboualam.github.io/#person",
+        "name": "Youness Boualam",
+        "url": "https://younesboualam.github.io/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://younesboualam.github.io/#person",
+        "name": "Youness Boualam"
+      },
+      "isPartOf": {
+        "@id": "https://younesboualam.github.io/blog/#blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://younesboualam.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://younesboualam.github.io/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to record a web animation as an MP4 in the browser",
+          "item": "https://younesboualam.github.io/blog/record-web-animation-mp4-webcodecs/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="font-sans antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-md focus:bg-black focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+  <div class="fixed inset-x-0 top-0 z-50 h-[3px] origin-left scale-x-0 bg-[var(--brand)]" data-progress aria-hidden="true"></div>
+  <header class="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6">
+    <div class="relative mx-auto flex max-w-6xl items-center justify-between rounded-full border border-black/10 bg-white py-2 pr-2 pl-5 shadow-sm">
+      <a href="../../" class="f-display text-lg font-bold tracking-tight">Youness Boualam</a>
+      <nav aria-label="Main" class="hidden md:block">
+        <ul class="flex items-center gap-1">
+        <li><a href="../../" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black">Home</a></li>
+        <li><a href="../../#projects" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black">Projects</a></li>
+        <li><a href="../../blog/" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black" aria-current="page">Blog</a></li>
+        <li><a href="../../#contact" class="rounded-full px-3 py-1.5 text-sm font-medium text-[var(--grey)] transition hover:text-black aria-[current=page]:bg-black/5 aria-[current=page]:text-black">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="../../#contact" class="rounded-full bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white transition hover:brightness-125">Let's talk</a>
+        <details class="group md:hidden">
+          <summary class="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-full border border-black/15 [&::-webkit-details-marker]:hidden" aria-label="Menu">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 4.5h12M2 8h12M2 11.5h12" class="group-open:hidden"/><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" class="hidden group-open:block"/></svg>
+          </summary>
+          <nav aria-label="Main" class="absolute inset-x-0 top-[calc(100%+8px)] rounded-2xl border border-black/10 bg-white p-2 shadow-lg">
+            <ul>
+            <li><a href="../../" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5">Home</a></li>
+            <li><a href="../../#projects" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5">Projects</a></li>
+            <li><a href="../../blog/" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5" aria-current="page">Blog</a></li>
+            <li><a href="../../#contact" class="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-black/5 aria-[current=page]:bg-black/5">Contact</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="bg-[var(--brand)] text-white">
+        <div class="mx-auto max-w-6xl px-4 pt-32 pb-16 sm:px-6"><div class="sm:px-5">
+          <nav class="text-xs text-white/70" aria-label="Breadcrumb"><a href="../../" class="underline underline-offset-4 hover:text-white">Home</a> / <a href="../" class="underline underline-offset-4 hover:text-white">Blog</a> / Web animation to MP4</nav>
+          <p class="mt-6 inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold text-[var(--brand)]">Web dev</p>
+          <h1 class="f-display mt-4 max-w-4xl text-[clamp(2.25rem,5.5vw,4.25rem)] leading-[1.02] font-extrabold tracking-[-.03em] text-balance">How to record a web animation as an MP4 in the browser</h1>
+          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-white/85">Browsers can now encode video on their own. With a canvas and a small library, you can turn any animation into an MP4 file that downloads straight from the page.</p>
+          <p class="mt-8 text-sm text-white/70">By <a href="../../" class="text-white underline underline-offset-4">Youness Boualam</a> · <time datetime="2026-11-29">29 November 2026</time> · 4 min read</p>
+        </div></div>
+      </header>
+
+      <div class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16">
+        <div class="prose min-w-0 max-w-[68ch] sm:ps-5 lg:ps-0">
+        <details class="mb-10 border-y border-black/10 py-4 lg:hidden">
+          <summary class="f-display flex cursor-pointer list-none items-center justify-between text-lg font-bold [&::-webkit-details-marker]:hidden">On this page <span class="text-[var(--brand)]" aria-hidden="true">+</span></summary>
+          <ul class="mt-4 -ms-px border-s border-black/10">
+            <li><a href="#how" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>How it works</a></li>
+            <li><a href="#frame-by-frame" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Record frame by frame</a></li>
+            <li><a href="#code" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>The code</a></li>
+            <li><a href="#support" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Check what the browser supports</a></li>
+            <li><a href="#html" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Recording HTML instead of a canvas</a></li>
+            <li><a href="#size" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Estimate the file size</a></li>
+            <li><a href="#faq" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Common questions</a></li>
+            <li><a href="#sources" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Sources</a></li>
+          </ul>
+        </details>
+        <p>Exporting a video used to mean sending frames to a server running ffmpeg. Today the browser can encode video itself through the <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API" target="_blank" rel="noopener">WebCodecs API</a>, and a library like Mediabunny packs the result into an MP4 file.</p>
+        <p>This guide shows the full flow with code you can paste into a page. I use the same approach for the video downloads in <a href="https://letmesay.online/" target="_blank" rel="noopener">Let me say</a>.</p>
+        <div class="takeaways">
+          <p class="takeaways-title">Key takeaways</p>
+          <ul>
+            <li>Draw each frame on a canvas, then hand the canvas to the encoder.</li>
+            <li>Control the time yourself instead of recording in real time.</li>
+            <li>WebCodecs encodes the frames, and Mediabunny writes the MP4 container.</li>
+            <li>Check what the browser can encode before you start.</li>
+            <li>Estimate the file size from bitrate times duration.</li>
+          </ul>
+        </div>
+
+        <h2 id="how">How it works</h2>
+        <p>WebCodecs turns raw frames into compressed video, but it does not create a playable file. That second step is called muxing, and it is what <a href="https://mediabunny.dev/guide/writing-media-files" target="_blank" rel="noopener">Mediabunny</a> does. You give it frames and timestamps, and it gives you back an MP4.</p>
+        <p>The frames come from a canvas. If your animation is already drawn on a canvas, you are almost done. If it is made of HTML and CSS, you first need to draw it onto a canvas, which is covered further down.</p>
+
+        <h2 id="frame-by-frame">Record frame by frame</h2>
+        <p>The tempting approach is to play the animation and capture it as it runs. It breaks on slow devices. If drawing one frame takes longer than the gap between frames, frames get skipped and the video stutters.</p>
+        <p>The reliable approach is to step through time yourself. Set the animation to frame 0, draw it, encode it. Then frame 1, and so on. The video comes out the same on a slow phone and a fast laptop. It just takes longer on the phone.</p>
+
+        <h2 id="code">The code</h2>
+        <p>Install Mediabunny with <code>npm install mediabunny</code>. This example draws a moving circle on a canvas and saves three seconds of it as an MP4.</p>
+        <pre><code>import { Output, Mp4OutputFormat, BufferTarget, CanvasSource, Quality } from 'mediabunny';
+
+const canvas = document.createElement('canvas');
+canvas.width = 720;
+canvas.height = 1280;
+const ctx = canvas.getContext('2d');
+
+// Draw the animation at a given time, in seconds.
+function draw(t) {
+  ctx.fillStyle = '#371777';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.arc(360, 200 + t * 300, 80, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+export async function recordMp4() {
+  const fps = 30;
+  const seconds = 3;
+
+  const output = new Output({
+    format: new Mp4OutputFormat(),
+    target: new BufferTarget(),
+  });
+  const source = new CanvasSource(canvas, {
+    codec: 'avc',
+    quality: new Quality({ bitrate: 2e6 }), // 2 Mbps
+  });
+  output.addVideoTrack(source, { frameRate: fps });
+  await output.start();
+
+  for (let i = 0; i &lt; fps * seconds; i++) {
+    draw(i / fps);                       // set the frame
+    await source.add(i / fps, 1 / fps);  // timestamp, duration
+  }
+
+  await output.finalize();
+  return new Blob([output.target.buffer], { type: 'video/mp4' });
+}</code></pre>
+        <p>To let the user download it, create a link from the blob.</p>
+        <pre><code>const blob = await recordMp4();
+const link = document.createElement('a');
+link.href = URL.createObjectURL(blob);
+link.download = 'animation.mp4';
+link.click();</code></pre>
+
+        <h2 id="support">Check what the browser supports</h2>
+        <p>Not every browser can encode every codec. Before recording, ask the browser with <a href="https://developer.mozilla.org/en-US/docs/Web/API/VideoEncoder/isConfigSupported_static" target="_blank" rel="noopener">VideoEncoder.isConfigSupported()</a>.</p>
+        <pre><code>const { supported } = await VideoEncoder.isConfigSupported({
+  codec: 'avc1.42001f',
+  width: 720,
+  height: 1280,
+  bitrate: 2_000_000,
+});</code></pre>
+        <p>If H.264 is not supported, you can try another codec, or fall back to a WebAssembly encoder. Audio has the same problem. When I built this for Let me say, Firefox and Chrome on Linux had no built-in AAC audio encoder, so a WebAssembly encoder is loaded only in that case.</p>
+
+        <h2 id="html">Recording HTML instead of a canvas</h2>
+        <p>If your animation is made of HTML elements, draw each frame onto the canvas first. The <a href="https://github.com/bubkoo/html-to-image" target="_blank" rel="noopener">html-to-image</a> library can turn an element into an SVG image, which you then draw on the canvas with <code>drawImage</code>.</p>
+        <p>CSS animations and libraries like GSAP keep their own clock. To step through frames, pause them and set their time by hand for each frame. I explained the GSAP part in detail in <a href="../export-mp4-video-in-the-browser/">how I export MP4 videos in the browser for Let me say</a>.</p>
+
+        <h2 id="size">Estimate the file size</h2>
+        <p>The video size is roughly the bitrate multiplied by the duration. At 2 megabits per second, 10 seconds of video is about 20 megabits, or 2.5 megabytes. Audio adds its own bitrate on top.</p>
+        <p>If you upload the result to a server with a size limit, lower the bitrate for longer videos so they stay under it.</p>
+
+        <h2 id="faq">Common questions</h2>
+        <h3>Can I do this in a Web Worker?</h3>
+        <p>Yes. MDN notes that WebCodecs is available in dedicated workers, which keeps the page responsive while encoding. You would draw on an OffscreenCanvas there.</p>
+        <h3>Why not use MediaRecorder?</h3>
+        <p>MediaRecorder records in real time, so it has the stuttering problem on slow devices, and the formats it outputs vary between browsers. Frame by frame encoding gives you full control.</p>
+
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API" target="_blank" rel="noopener">MDN, WebCodecs API</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/VideoEncoder/isConfigSupported_static" target="_blank" rel="noopener">MDN, VideoEncoder.isConfigSupported()</a></li>
+          <li><a href="https://mediabunny.dev/guide/writing-media-files" target="_blank" rel="noopener">Mediabunny, Writing media files</a></li>
+          <li><a href="https://mediabunny.dev/guide/media-sources" target="_blank" rel="noopener">Mediabunny, Media sources</a></li>
+          <li><a href="https://github.com/bubkoo/html-to-image" target="_blank" rel="noopener">html-to-image on GitHub</a></li>
+        </ul>
+        </div>
+      <aside class="hidden lg:order-first lg:block" aria-label="On this page">
+        <nav class="sticky top-28 sm:ps-5">
+          <p class="f-display text-lg font-bold">On this page</p>
+          <ul class="mt-4 -ms-px border-s border-black/10">
+            <li><a href="#how" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>How it works</a></li>
+            <li><a href="#frame-by-frame" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Record frame by frame</a></li>
+            <li><a href="#code" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>The code</a></li>
+            <li><a href="#support" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Check what the browser supports</a></li>
+            <li><a href="#html" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Recording HTML instead of a canvas</a></li>
+            <li><a href="#size" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Estimate the file size</a></li>
+            <li><a href="#faq" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Common questions</a></li>
+            <li><a href="#sources" class="block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] leading-snug text-[var(--grey)] transition hover:text-black aria-[current=true]:border-[var(--brand)] aria-[current=true]:font-semibold aria-[current=true]:text-black" data-toc-link>Sources</a></li>
+          </ul>
+        </nav>
+      </aside>
+      </div>
+    </article>
+
+    <section class="bg-[var(--paper)]">
+      <div class="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+        <div class="flex flex-col gap-6 rounded-3xl p-8 text-white sm:flex-row sm:items-center sm:justify-between sm:p-10" style="background:#e8457a">
+          <div>
+            <p class="text-xs font-semibold tracking-[.2em] text-white/70 uppercase">Next step</p>
+            <p class="f-display mt-2 text-3xl font-extrabold tracking-tight">See it working</p>
+            <p class="mt-2 max-w-md text-white/80">Let me say records its surprise animations as MP4 files in the browser, with this same approach.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://letmesay.online/" target="_blank" rel="noopener" class="rounded-full bg-white px-6 py-3 text-sm font-semibold transition hover:bg-white/90" style="color:#e8457a">Open Let me say →</a>
+            <a href="../export-mp4-video-in-the-browser/" class="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold transition hover:border-white">How Let me say does it</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 border-t border-black/10 px-4 py-8 text-sm text-[var(--grey)] sm:px-6">
+    <p>© <span id="year">2026</span> Youness Boualam</p>
+    <p><a href="../../" class="hover:text-black">Home</a> · <a href="../../letmesay/" class="hover:text-black">Let me say</a> · <a href="../../winaruz/" class="hover:text-black">Winaruz</a> · <a href="../../blog/" class="hover:text-black">Blog</a> · <a href="mailto:contact@winaruz.online" class="hover:text-black">contact@winaruz.online</a></p>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Reading progress bar.
+    (() => {
+      const bar = document.querySelector('[data-progress]');
+      const set = () => { const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`; };
+      addEventListener('scroll', set, { passive: true }); set();
+    })();
+    // "On this page": highlight the section being read.
+    (() => {
+      const links = [...document.querySelectorAll('[data-toc-link]')];
+      if (!links.length) return;
+      const ids = [...new Set(links.map(l => l.getAttribute('href').slice(1)))];
+      const heads = ids.map(id => document.getElementById(id)).filter(Boolean);
+      const update = () => {
+        let cur = heads[0]?.id;
+        for (const h of heads) if (h.getBoundingClientRect().top < innerHeight * 0.3) cur = h.id;
+        links.forEach(l => l.setAttribute('aria-current', l.getAttribute('href') === '#' + cur ? 'true' : 'false'));
+      };
+      addEventListener('scroll', update, { passive: true }); update();
+      links.forEach(l => l.addEventListener('click', () => l.closest('details')?.removeAttribute('open')));
+    })();
+    document.querySelectorAll('header details a').forEach(a => a.addEventListener('click', () => a.closest('details').removeAttribute('open')));
+  </script>
+</body>
+</html>

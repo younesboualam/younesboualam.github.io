@@ -1,5 +1,5 @@
 import json, html, os, re, sys
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from menu import header
 
 ROOT = '/mnt/technopek/Youness/Projects/yunex'
@@ -122,11 +122,11 @@ def article(a):
     mins = max(1, round(words(a['body']) / 220))
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BlogPosting", "@id": url + "#post", "headline": a['h1'], "description": a['desc'], "url": url,
-         "mainEntityOfPage": url, "datePublished": DATE, "dateModified": DATE, "inLanguage": "en",
+         "mainEntityOfPage": url, "datePublished": a.get("date", DATE), "dateModified": a.get("date", DATE), "inLanguage": "en",
          "image": SITE + a['og'], "wordCount": words(a['body']),
          "author": {"@type": "Person", "@id": SITE + "#person", "name": "Youness Boualam", "url": SITE},
          "publisher": {"@type": "Person", "@id": SITE + "#person", "name": "Youness Boualam"},
-         "about": {"@id": a['project_url'] + "#app"}, "isPartOf": {"@id": SITE + "blog/#blog"}},
+         **({"about": {"@id": a['project_url'] + "#app"}} if a.get('project_url') else {}), "isPartOf": {"@id": SITE + "blog/#blog"}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE},
             {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "blog/"},
@@ -139,10 +139,10 @@ def article(a):
       <header class="bg-[var(--brand)] text-white">
         <div class="mx-auto max-w-6xl px-4 pt-32 pb-16 sm:px-6"><div class="sm:px-5">
           <nav class="text-xs text-white/70" aria-label="Breadcrumb"><a href="../../" class="underline underline-offset-4 hover:text-white">Home</a> / <a href="../" class="underline underline-offset-4 hover:text-white">Blog</a> / {a['crumb']}</nav>
-          <p class="mt-6 inline-flex rounded-full px-3 py-1 text-xs font-semibold" style="background:{a['tag_bg']};color:{a['tag_fg']}">{a['tag']}</p>
+          <p class="mt-6 inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold text-[var(--brand)]">{a['tag']}</p>
           <h1 class="f-display mt-4 max-w-4xl text-[clamp(2.25rem,5.5vw,4.25rem)] leading-[1.02] font-extrabold tracking-[-.03em] text-balance">{a['h1']}</h1>
           <p class="mt-6 max-w-2xl text-lg leading-relaxed text-white/85">{a['dek']}</p>
-          <p class="mt-8 text-sm text-white/70">By <a href="../../" class="text-white underline underline-offset-4">Youness Boualam</a> · <time datetime="{DATE}">{DATE_H}</time> · {mins} min read</p>
+          <p class="mt-8 text-sm text-white/70">By <a href="../../" class="text-white underline underline-offset-4">Youness Boualam</a> · <time datetime="{a.get('date', DATE)}">{a.get('date_h', DATE_H)}</time> · {mins} min read</p>
         </div></div>
       </header>
 
@@ -164,13 +164,13 @@ def article(a):
       <div class="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
         <div class="flex flex-col gap-6 rounded-3xl p-8 text-white sm:flex-row sm:items-center sm:justify-between sm:p-10" style="background:{a['cta_bg']}">
           <div>
-            <p class="text-xs font-semibold tracking-[.2em] text-white/70 uppercase">The project</p>
+            <p class="text-xs font-semibold tracking-[.2em] text-white/70 uppercase">{a.get("cta_eyebrow", "The project" if a.get("project_url") else "Next step")}</p>
             <p class="f-display mt-2 text-3xl font-extrabold tracking-tight">{a['cta_title']}</p>
             <p class="mt-2 max-w-md text-white/80">{a['cta_text']}</p>
           </div>
           <div class="flex flex-wrap gap-3">
-            <a href="{a['project_url']}" {EXT} class="rounded-full bg-white px-6 py-3 text-sm font-semibold transition hover:bg-white/90" style="color:{a['cta_bg']}">{a['cta_btn']} →</a>
-            <a href="../../{a['project_slug']}/" class="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold transition hover:border-white">Project page</a>
+            <a href="{a.get('cta_url', a.get('project_url'))}" {'' if a.get('cta_url', '').startswith('mailto:') else EXT} class="rounded-full bg-white px-6 py-3 text-sm font-semibold transition hover:bg-white/90" style="color:{a['cta_bg']}">{a['cta_btn']} →</a>
+            <a href="{a.get('cta2_url', '../../' + a.get('project_slug', '') + '/')}" class="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold transition hover:border-white">{a.get('cta2_text', 'Project page')}</a>
           </div>
         </div>
       </div>
@@ -184,23 +184,23 @@ def blog_index(posts):
     url = SITE + 'blog/'
     ld = {"@context": "https://schema.org", "@type": "Blog", "@id": url + "#blog", "url": url, "name": "Youness Boualam, blog",
           "inLanguage": "en", "author": {"@id": SITE + "#person"},
-          "blogPost": [{"@type": "BlogPosting", "headline": p['h1'], "url": f"{SITE}blog/{p['slug']}/", "datePublished": DATE} for p in posts]}
+          "blogPost": [{"@type": "BlogPosting", "headline": p['h1'], "url": f"{SITE}blog/{p['slug']}/", "datePublished": p.get("date", DATE)} for p in posts]}
     cards = "\n".join(f'''        <li>
           <a href="{p['slug']}/" class="group block rounded-3xl border border-black/10 p-8 transition hover:border-black/30 sm:p-10">
-            <p class="inline-flex rounded-full px-3 py-1 text-xs font-semibold" style="background:{p['tag_bg']};color:{p['tag_fg']}">{p['tag']}</p>
+            <p class="inline-flex rounded-full bg-[var(--brand)] px-3 py-1 text-xs font-semibold text-white">{p['tag']}</p>
             <h2 class="f-display mt-4 text-[clamp(1.6rem,3vw,2.4rem)] leading-tight font-extrabold tracking-tight group-hover:text-[var(--brand)]">{p['h1']}</h2>
             <p class="mt-3 max-w-2xl text-[var(--grey)]">{p['dek']}</p>
             <p class="mt-6 text-sm font-semibold text-[var(--brand)]">Read the article →</p>
           </a>
         </li>''' for p in posts)
-    return head('Blog | Youness Boualam', 'Notes from building Let me say and Winaruz, written by Youness Boualam, a web developer and graphic designer from Morocco.', url, 'assets/img/og.png', 'website', ld, '../') + header('../', 'blog', '') + f'''
+    return head('Blog | Youness Boualam', 'Guides on logo design, Chrome extensions and web development, and notes from building Let me say and Winaruz, by Youness Boualam.', url, 'assets/img/og.png', 'website', ld, '../') + header('../', 'blog', '') + f'''
 
   <main id="main">
     <section class="bg-[var(--brand)] text-white">
       <div class="mx-auto max-w-6xl px-4 pt-32 pb-16 sm:px-6">
         <p class="text-xs font-semibold tracking-[.2em] text-white/70 uppercase">Blog</p>
-        <h1 class="f-display mt-3 text-[clamp(3rem,8vw,6.5rem)] leading-[.95] font-extrabold tracking-[-.04em]">Notes from<br>the build.</h1>
-        <p class="mt-6 max-w-xl text-lg text-white/85">How I made Let me say and Winaruz, based on the real code.</p>
+        <h1 class="f-display mt-3 text-[clamp(3rem,8vw,6.5rem)] leading-[.95] font-extrabold tracking-[-.04em]">Guides and<br>build notes.</h1>
+        <p class="mt-6 max-w-xl text-lg text-white/85">Guides on logo design and web development, and notes from building Let me say and Winaruz.</p>
       </div>
     </section>
     <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
@@ -356,7 +356,8 @@ A2 = dict(
         </ul>''',
 )
 
-POSTS = [A1, A2]
+from posts_general import POSTS as GENERAL
+POSTS = GENERAL + [A1, A2]
 for a in POSTS:
     os.makedirs(f"{ROOT}/blog/{a['slug']}", exist_ok=True)
     open(f"{ROOT}/blog/{a['slug']}/index.html", 'w').write(article(a))

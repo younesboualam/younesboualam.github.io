@@ -26,3 +26,6 @@ html:has(.prose) { scroll-behavior: smooth; }
 .prose details ul { list-style: none; padding-inline-start: 0; }
 .prose details li + li { margin-top: 0; }
 .prose details a { text-decoration: none; }
+.prose .takeaways { background: #f4f1fa; border-radius: 20px; padding: 1.25em 1.5em; }
+.prose .takeaways-title { font-family: "Bricolage Grotesque", "Inter", system-ui, sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--brand); margin: 0 0 .5em; }
+.prose .takeaways ul { margin: 0; }
