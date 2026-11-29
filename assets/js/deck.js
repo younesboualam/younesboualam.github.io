@@ -130,6 +130,40 @@
       });
     });
 
+    // Timeline: scroll moves through the steps one at a time.
+    // The big year is an odometer: each digit rolls to its new value.
+    $$('[data-timeline]').forEach(section => {
+      const items = $$('[data-tl-item]', section), ticks = $$('[data-tl-tick]', section);
+      const year = $('[data-tl-year]', section), odo = $('[data-tl-odo]', section), bar = $('[data-tl-bar]', section);
+      odo.innerHTML = Array.from({ length: 4 }, () =>
+        `<span class="col"><span class="strip">${'0123456789'.split('').map(d => `<span>${d}</span>`).join('')}</span></span>`).join('');
+      const strips = $$('.strip', odo);
+      const roll = label => {
+        const isYear = /^\d{4}$/.test(label);
+        year.classList.toggle('is-word', !isYear);
+        if (isYear) label.split('').forEach((d, k) => { strips[k].style.transform = `translateY(${-d}em)`; });
+      };
+      let current = -1;
+      const show = i => {
+        if (i === current) return;
+        current = i;
+        items.forEach((it, k) => { it.classList.toggle('on', k === i); it.classList.toggle('past', k < i); });
+        ticks.forEach((t, k) => t.setAttribute('aria-current', k === i ? 'true' : 'false'));
+        roll(items[i].dataset.year);
+      };
+      const st = ScrollTrigger.create({
+        trigger: section, start: 'top top', end: 'bottom bottom',
+        onUpdate: self => {
+          bar.style.transform = `scaleX(${self.progress})`;
+          show(Math.min(items.length - 1, Math.floor(self.progress * items.length)));
+        },
+      });
+      ticks.forEach((t, k) => t.addEventListener('click', () => {
+        scrollTo({ top: st.start + (st.end - st.start) * ((k + 0.5) / items.length), behavior: 'smooth' });
+      }));
+      show(0);
+    });
+
     // Logos: vertical scroll drives the track sideways.
     const track = $('[data-track]');
     gsap.to(track, {

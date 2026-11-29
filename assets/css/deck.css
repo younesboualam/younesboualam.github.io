@@ -18,3 +18,29 @@ body { background: var(--paper); color: var(--ink); }
 [data-particles] { opacity: 0; transition: opacity 1.2s ease; }
 [data-particles].on { opacity: 1; }
 .shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+/* Timeline: one step at a time on desktop. The year rolls like a counter,
+   and each line of the step slides in with a blur, one after the other. */
+.tl-odo .col { display: block; height: 1em; overflow: hidden; }
+.tl-odo .strip { display: flex; flex-direction: column; transition: transform .9s cubic-bezier(.65, 0, .2, 1); }
+.tl-odo .strip span { height: 1em; line-height: 1; display: block; }
+.tl-odo .col:nth-child(2) .strip { transition-delay: .05s; }
+.tl-odo .col:nth-child(3) .strip { transition-delay: .1s; }
+.tl-odo .col:nth-child(4) .strip { transition-delay: .15s; }
+.tl-word { line-height: 1; transform: translateY(110%); opacity: 0; transition: transform .8s cubic-bezier(.65, 0, .2, 1), opacity .5s ease; }
+.tl-odo { transition: transform .8s cubic-bezier(.65, 0, .2, 1), opacity .5s ease; }
+.tl-year.is-word .tl-word { transform: none; opacity: 1; }
+.tl-year.is-word .tl-odo { transform: translateY(-110%); opacity: 0; }
+[data-tl-bar] { transform: scaleX(0); }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .js .tl-list { display: grid; }
+  .js .tl-list > * + * { margin-top: 0; }
+  .js .tl-item { grid-area: 1 / 1; pointer-events: none; }
+  .js .tl-item.on { pointer-events: auto; }
+  .js .tl-line { opacity: 0; transform: translateY(40px); filter: blur(10px); transition: opacity .55s ease, transform .7s cubic-bezier(.2, .8, .2, 1), filter .55s ease; }
+  .js .tl-item.past .tl-line { transform: translateY(-40px); }
+  .js .tl-item.on .tl-line { opacity: 1; transform: none; filter: none; }
+  .js .tl-item.on .tl-line:nth-child(2) { transition-delay: .08s; }
+  .js .tl-item.on .tl-line:nth-child(3) { transition-delay: .16s; }
+  .tl-tick { transition: background-color .35s ease, color .35s ease; }
+  .tl-tick[aria-current="true"] { background: var(--brand); color: #fff; }
+}
